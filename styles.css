@@ -1,0 +1,2132 @@
+/* ==============================================================================
+   assets (DBSQMHS) - WEBSITE STYLES
+   File: styles.css
+   Function / Purpose:
+     Ito ang pangunahing CSS stylesheet ng school website.
+     Naglalaman ng lahat ng visual design at layout rules tulad ng:
+     - Mga kulay, laki ng font, spacing, at alignment
+     - Glassmorphic (frosted glass) card effects
+     - Responsive design para sa phone, tablet, laptop, at desktop
+     - Hover animations at transitions
+     - Poster lightbox modal styling
+     - Mobile hamburger menu drawer
+
+   FONTS USED (MGA OPISYAL NA 3 FONTS):
+     1. Inter — Para sa navigation menu links sa itaas (malinis, moderno, at sleek)
+     2. Poppins — Para sa school name header, WELCOME banner, badges, headings, at default body text
+     3. Open Sans — Para sa welcome description box, values ribbons text, roles, at contact details
+   ============================================================================== */
+
+
+/* ==============================================================================
+   SECTION 1: GOOGLE FONTS IMPORT (Backup/Fallback)
+   Function: Kinukuha ang 3 opisyal na font families (Inter, Open Sans, Poppins) mula sa Google Fonts CDN.
+   Ginagamit bilang fallback kung hindi nag-load ang <link> sa HTML <head>.
+   ============================================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap');
+
+
+/* ==============================================================================
+   SECTION 2: CSS RESET & BASE STYLES
+   Function: Nire-reset ang default browser margins at paddings
+   para consistent ang layout sa lahat ng browsers (Chrome, Firefox, Edge, etc.).
+   ============================================================================== */
+
+/* UNIVERSAL RESET
+   Function: Tinatanggal ang lahat ng default margin/padding.
+   border-box: Isinasama ang padding at border sa width calculation. */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+/* HTML & BODY BASE STYLES
+   Function: Ginagawang fullscreen ang page (100% width at height).
+   overflow: hidden — Walang scrollbar sa desktop (SPA slide format).
+   font-family: Poppins bilang default body font (moderno at school-friendly).
+   background: Dark blue (#0c4a6e) na lumalabas kung walang gate photo. */
+html, body {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  background-color: #0c4a6e;
+}
+
+/* PAGE WRAPPER
+   Function: Ang pinaka-labas na container ng buong website.
+   Ginagawang fullscreen viewport size (100vw x 100vh). */
+.page-wrapper {
+  position: relative;
+  width: 100%;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+
+/* ==============================================================================
+   SECTION 3: TOP NAVIGATION BAR
+   Function: Ang horizontal menu bar sa pinakatuktok ng website.
+   Naka-gradient ang background (white to transparent) para mukhang floating.
+   ============================================================================== */
+.top-nav {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 50;             /* Naka-ibabaw sa lahat ng content */
+  padding: 12px 20px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.45) 0%, rgba(255, 255, 255, 0) 100%);
+}
+
+/* NAVIGATION LINKS LIST (<ul>)
+   Function: Ang flexbox container ng 6 na menu items.
+   flex-wrap: Automatic wrap kung kulang ang space (tablets). */
+.nav-links {
+  display: flex;
+  list-style: none;        /* Tinatanggal ang bullet points */
+  gap: 28px;               /* Espasyo sa pagitan ng mga link */
+  flex-wrap: wrap;
+  justify-content: center;
+}
+
+/* INDIVIDUAL NAV LINK (<a>)
+   Function: Ang styling ng bawat menu item.
+   Font: Inter (clean, modern) para sa nav links — uppercase, may letter spacing. */
+.nav-link {
+  text-decoration: none;
+  color: #ffffff;
+  font-family: 'Inter', sans-serif;
+  font-size: 1.0rem;
+  letter-spacing: 1.5px;
+  padding: 4px 10px;
+  text-transform: uppercase;
+  transition: all 0.2s ease;
+  text-shadow: 0 1px 4px rgba(0, 0, 0, 0.5);
+  cursor: pointer;
+  position: relative;
+  display: inline-block;
+}
+
+/* NAV LINK UNDERLINE INDICATOR (Black Animated Line)
+   Function: Ang itim na guhit na lumalabas sa ilalim ng active/hovered link.
+   Gumagamit ng ::after pseudo-element para hindi na kailangan ng extra HTML.
+   Nag-aanimation mula width: 0 → 90% kapag active o hovered. */
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -4px;
+  left: 50%;
+  width: 0;                /* Nakatago by default */
+  height: 4px;
+  background: #000000;     /* Itim na guhit */
+  border-radius: 4px;
+  transform: translateX(-50%);
+  transition: width 0.3s cubic-bezier(0.16, 1, 0.3, 1);  /* Smooth animation */
+  box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+}
+
+/* Function: Kapag hovered o active, lumalabas ang 90% width underline */
+.nav-link:hover::after,
+.nav-link.active::after {
+  width: 90%;
+}
+
+/* Function: Kulay asul ang text at bahagyang umangat (-1px) kapag active/hovered */
+.nav-link:hover,
+.nav-link.active {
+  color: #0284c7;
+  transform: translateY(-1px);
+}
+
+
+/* ==============================================================================
+   SECTION 4: HERO SCREEN (Fullscreen Background Area)
+   Function: Ang pangunahing content area kung saan naka-overlay ang gate photo.
+   Lahat ng page views at header ay naka-position dito.
+   ============================================================================== */
+.hero-screen {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* BACKGROUND GATE PHOTO
+   Function: Full-screen na larawan ng harapan ng DBSQMHS.
+   object-fit: cover — Pumupuno ng buong area nang walang distortion.
+   z-index: 1 — Nasa pinaka-likod ng lahat ng content. */
+.bg-gate {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center center;
+  z-index: 1;
+}
+
+
+/* ==============================================================================
+   SECTION 5: HEADER (Overlapping Logo + Glass Card with School Name)
+   Function: Ang glassmorphic header na palaging visible sa lahat ng views.
+   Naglalaman ng school logo na naka-overlap at school name text.
+   ============================================================================== */
+
+/* HEADER CONTAINER WRAPPER
+   Function: Flex container na nag-aarrange ng logo at glass box horizontally.
+   Malawak para magkasya ang buong mahabang pangalan ng paaralan. */
+.header-container-wrapper {
+  position: absolute;
+  top: 48px;
+  left: 4%;
+  width: 92%;
+  max-width: 1050px;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+}
+
+/* SCHOOL LOGO (Overlapping Circle)
+   Function: Ang school seal/logo na naka-overlap sa kaliwa ng glass box.
+   margin-right: -48px — Ang negative margin ay nagpapalabas ng overlap effect. */
+.school-logo-overlap {
+  width: 110px;
+  height: 110px;
+  object-fit: contain;
+  z-index: 25;
+  margin-right: -48px;
+  filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  flex-shrink: 0;
+}
+
+/* GLASS HEADER BOX (Frosted Glass Effect)
+   Function: Ang translucent na kahon sa likod ng school name.
+   backdrop-filter: blur(8px) — Nilu-blur ang background para sa frosted look.
+   padding-left: 68px — Para may espasyo sa overlapping logo. */
+.glass-header-box {
+  flex-grow: 1;
+  background: rgba(255, 255, 255, 0.42);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.65);
+  border-radius: 6px;
+  padding: 12px 28px 12px 68px;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+/* SCHOOL TITLE AREA
+   Function: Container ng pangalan ng paaralan.
+   Single long line layout na pinupuno ang kahon. */
+.school-title-area {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+/* SCHOOL MAIN NAME (assets)
+   Font: Poppins, bold uppercase sa glass header */
+.school-main-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: clamp(1.35rem, 2.25vw, 2.15rem);
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: 0.6px;
+  line-height: 1.2;
+  margin: 0;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.4);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.35em;
+}
+
+.school-main-name span {
+  display: inline-block;
+  white-space: nowrap;
+}
+
+/* SCHOOL NAME LINE 2 (Nakatago na dahil 1-line na ang buong school name) */
+.school-sub-name {
+  display: none;
+}
+
+/* PROJECT SYSTEM TITLE (Small label text)
+   Function: Maliit na label text sa ilalim ng school name (kung kailangan). */
+.project-system-title {
+  display: inline-block;
+  font-size: 0.85rem;
+  font-weight: 800;
+  color: #0369a1;
+  letter-spacing: 0.5px;
+  margin-top: 4px;
+  text-transform: uppercase;
+}
+
+
+/* ==============================================================================
+   SECTION 6: SPA PAGE VIEW SYSTEM
+   Function: Ang mekanismo ng Single-Page Application.
+   Ang bawat "view" (tab) ay nakatago by default (display: none).
+   Kapag may class na "active", lumalabas siya gamit ang fadeIn animation.
+   ============================================================================== */
+
+/* DEFAULT STATE: Hidden
+   Function: Lahat ng views ay nakatago. */
+.page-view {
+  display: none;
+  width: 100%;
+  height: 100%;
+  position: absolute;
+  top: 0;
+  left: 0;
+  z-index: 10;
+}
+
+/* ACTIVE STATE: Visible with Fade Animation
+   Function: Kapag may class na "active", lumalabas ang view
+   gamit ang smooth fadeIn animation. */
+.page-view.active {
+  display: block;
+  animation: fadeIn 0.35s ease;
+}
+
+/* FADE IN ANIMATION
+   Function: Smooth na paglabas ng view —
+   mula sa slightly transparent at mababang position → fully visible. */
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(6px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+
+/* ==============================================================================
+   SECTION 7: VIEW 1 — HOME (Welcome Ribbon + D-B-S-Q-M-H-S Values)
+   Function: Ang unang view na lumalabas pagbukas ng website.
+   ============================================================================== */
+
+/* LEFT WELCOME SECTION
+   Function: Naka-position sa kaliwa — sakto ang lapad para sa layout na may space sa kanan ng text. */
+.left-welcome-section {
+  position: absolute;
+  top: 38%;
+  left: 5%;
+  width: min(70%, calc(91% - 260px));
+  max-width: 975px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+/* WELCOME RIBBON (Translucent Angled Banner)
+   Function: Ang mas compact na "WELCOME" na banner.
+   clip-path: polygon — Ginagawang pointed/angled ang kanang dulo (ribbon shape). */
+.welcome-banner {
+  display: inline-block;
+  align-self: flex-start;
+  background: rgba(255, 255, 255, 0.65);
+  backdrop-filter: blur(6px);
+  -webkit-backdrop-filter: blur(6px);
+  padding: 6px 36px 6px 20px;
+  clip-path: polygon(0 0, 100% 0, 90% 50%, 100% 100%, 0 100%);
+  border-left: 4px solid #ffffff;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* WELCOME TEXT
+   Font: Poppins ExtraBold, mas compact na 2.0rem size, white with dark shadow. */
+.welcome-text {
+  font-family: 'Poppins', sans-serif;
+  font-size: 2.0rem;
+  font-weight: 800;
+  letter-spacing: 3px;
+  color: #ffffff;
+  text-shadow: 0 2px 6px rgba(0, 0, 0, 0.4);
+  line-height: 1;
+}
+
+/* WELCOME DESCRIPTION BOX
+   Function: Magandang rounded glassmorphic card na may malinis na border sa apat na sulok. */
+.welcome-description-box {
+  background: rgba(255, 255, 255, 0.55);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  border: 1px solid rgba(255, 255, 255, 0.7);
+  border-radius: 8px;
+  padding: 18px 24px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+}
+
+/* PROJECT TITLE HEADER (Optional label inside welcome box) */
+.project-title-header {
+  background: rgba(2, 132, 199, 0.15);
+  border-left: 3px solid #0284c7;
+  padding: 6px 10px;
+  border-radius: 4px;
+  font-size: 0.85rem;
+  color: #0c4a6e;
+  margin-bottom: 10px;
+  line-height: 1.4;
+}
+
+.project-title-header strong {
+  color: #0369a1;
+}
+
+/* WELCOME PARAGRAPH TEXT
+   Function: Ang mismong welcome message text — naka-set sa Open Sans (at Poppins fallback) para malinaw at madaling basahin. */
+.welcome-description-box p {
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  color: #000000;
+  font-weight: 800;
+  line-height: 1.6;
+  margin: 0;
+  text-align: justify;
+  text-justify: inter-word;
+  text-align-last: left;
+  word-spacing: -1.2px;
+  overflow-wrap: break-word;
+  text-shadow: 0 1px 2px rgba(255, 255, 255, 0.6);
+}
+
+.welcome-description-box p span {
+  display: inline;
+  white-space: normal;
+}
+
+.welcome-description-box p br {
+  display: inline;
+}
+
+@media (min-width: 1320px) {
+  .welcome-description-box p {
+    font-size: 1rem;
+    text-align: left;
+    text-align-last: left;
+  }
+}
+
+/* RIGHT SIDE: D-B-S-Q-M-H-S VALUES SECTION
+   Function: Ang 7 ribbon values na mas compact at nakapwesto sa bandang KANAN (right). */
+.right-values-section {
+  position: absolute;
+  top: 32%;
+  right: 4%;
+  width: auto;
+  max-width: 320px;
+  z-index: 10;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+}
+
+/* SVG WAVE LINE (Connecting Visual Line)
+   Function: Puting curved na linya na nag-coconnect ng mga circular badges.
+   Lumalabas lamang sa desktop; naka-hide sa mobile screens. */
+.values-wave-line {
+  position: absolute;
+  top: -10px;
+  left: 18px;
+  width: 60px;
+  height: 105%;
+  pointer-events: none;    /* Hindi clickable */
+  z-index: 1;
+}
+
+/* VALUES LIST
+   Function: Vertical na listahan ng 7 value items na naka-align pakanan. */
+.values-list {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+  position: relative;
+  z-index: 2;
+  width: 100%;
+}
+
+/* VALUE ITEM (Bawat Ribbon Row)
+   Function: Naka-align pakanan (right side). */
+.value-item {
+  display: inline-flex;
+  align-items: center;
+  position: relative;
+  transition: transform 0.2s ease;
+  align-self: flex-end;
+}
+
+/* Function: Hover effect — umusod nang kaunti sa kanan */
+.value-item:hover {
+  transform: translateX(6px);
+}
+
+/* CIRCLE BADGE (D, B, S, Q, M, H, S Letters)
+   Function: Mas compact na bilog na badge (36px sa halip na 44px).
+   Font: Poppins ExtraBold, 1.15rem, naka-center ang letra. */
+.circle-badge {
+  width: 36px;
+  height: 36px;
+  background: #ffffff;
+  border: 2px solid #0284c7;
+  border-radius: 50%;      /* Perpektong bilog */
+  color: #000000;
+  font-family: 'Poppins', sans-serif;
+  font-weight: 800;
+  font-size: 1.15rem;
+  line-height: 1;
+  text-align: center;
+  padding: 0;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  z-index: 5;
+  flex-shrink: 0;
+}
+
+/* RIBBON BOX (Gradient Ribbon beside Badge)
+   Function: Mas maikli at eksakto lang ang haba (hindi naka-stretch nang mahaba). */
+.ribbon-box {
+  flex-grow: 0;
+  width: auto;
+  min-width: 200px;
+  max-width: 300px;
+  background: linear-gradient(90deg, rgba(2, 132, 199, 0.88) 0%, rgba(56, 189, 248, 0.88) 100%);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  border: 1px solid rgba(255, 255, 255, 0.5);
+  color: #000000;
+  padding: 4px 28px 4px 18px;
+  margin-left: -14px;
+  clip-path: polygon(0% 0%, 88% 0%, 100% 50%, 88% 100%, 0% 100%);
+  box-shadow: 0 3px 10px rgba(0, 0, 0, 0.15);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+/* HYPHEN (Dash separator sa ribbon) */
+.hyphen {
+  font-weight: 900;
+  font-size: 0.95rem;
+  color: #000000;
+}
+
+/* VALUE TEXT (Discipline, Brilliance, Service, etc.)
+   Font: Open Sans (na may Poppins fallback), mas compact na 0.98rem */
+.value-text {
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  font-size: 0.98rem;
+  font-weight: 800;
+  color: #000000;
+  letter-spacing: 0.4px;
+}
+
+
+/* ==============================================================================
+   SECTION 8: VIEW 2 — ABOUT US (School Profile, Mission, Vision, History)
+   Function: Ang scrollable glassmorphic card na naglalaman ng lahat ng
+   impormasyon tungkol sa paaralan.
+   ============================================================================== */
+
+/* ABOUT US CONTAINER CARD
+   Function: Malaking glassmorphic card na naka-position sa screen.
+   Naka-absolute position sa desktop; nag-aadjust sa mobile. */
+.about-container-card {
+  position: absolute;
+  top: 175px;
+  left: 5%;
+  width: 90%;
+  max-width: 1200px;
+  bottom: 25px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ABOUT SCROLL BODY
+   Function: Ang scrollable na inner content area. */
+.about-scroll-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+  height: 100%;
+}
+
+/* CUSTOM SCROLLBAR (About View)
+   Function: Custom na scrollbar styling para mas maganda. */
+.about-scroll-body::-webkit-scrollbar {
+  width: 8px;
+}
+.about-scroll-body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+.about-scroll-body::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.6);
+  border-radius: 4px;
+}
+
+/* ABOUT BLOCK (Generic Section Card)
+   Function: Ang translucent card para sa bawat section (Profile, Mission, etc.) */
+.about-block {
+  background: rgba(255, 255, 255, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 8px;
+  padding: 18px 22px;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+}
+
+/* ABOUT SECTION HEADING (Profile, Mission, Vision, History)
+   Font: Poppins ExtraBold, uppercase, sky blue color */
+.about-section-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.25rem;
+  font-weight: 800;
+  color: #0284c7;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+}
+
+/* MISSION PARAGRAPHS
+   Function: Vertical stack ng 4 mission statements. */
+.plain-mission-paragraphs {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  margin-top: 10px;
+}
+
+.plain-mission-paragraphs p {
+  font-size: 0.92rem;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+/* SCHOOL PROFILE LEAD TEXT
+   Function: Ang unang paragraph sa School Profile section. */
+.profile-lead {
+  font-size: 1.05rem;
+  font-weight: 600;
+  line-height: 1.65;
+  color: #0f172a;
+}
+
+/* MISSION & VISION 2-COLUMN GRID
+   Function: Side-by-side layout ng Mission at Vision sa desktop. */
+.mv-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+}
+
+.mv-block p {
+  font-size: 0.92rem;
+  color: #1e293b;
+  line-height: 1.6;
+}
+
+/* DEPED CORE VALUES SUB-BLOCK
+   Function: Ang light blue na box para sa 4 core values.
+   Plain text format (walang icons) ayon sa request ng user. */
+.core-values-sub-block {
+  margin-top: 16px;
+  background: rgba(2, 132, 199, 0.08);
+  border: 1px solid rgba(2, 132, 199, 0.2);
+  border-radius: 6px;
+  padding: 12px 16px;
+}
+
+/* CORE VALUES HEADING
+   Font: Poppins ExtraBold, uppercase, dark blue */
+.core-values-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 800;
+  color: #0369a1;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 8px;
+}
+
+/* PLAIN CORE VALUES LIST (Maka-Diyos, Makatao, etc.) */
+.plain-core-values {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.plain-core-values p {
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.4;
+}
+
+/* HISTORY BLOCK
+   Function: May blue left border para sa visual accent. */
+.history-block {
+  border-left: 4px solid #0284c7;
+}
+
+/* HISTORY CONTENT TEXT */
+.history-content-text {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+  font-size: 0.92rem;
+  color: #1e293b;
+  line-height: 1.65;
+}
+
+/* Function: Ang mga pangalan ng tao sa kasaysayan ay naka-bold at dark blue */
+.history-content-text strong {
+  color: #0c4a6e;
+}
+
+/* HISTORY CONCLUSION (Highlighted closing paragraph)
+   Function: Naka-italic at naka-highlight na pangwakas na talata. */
+.history-conclusion {
+  background: rgba(2, 132, 199, 0.08);
+  padding: 10px 14px;
+  border-radius: 6px;
+  border-left: 3px solid #0284c7;
+  font-style: italic;
+  font-weight: 600;
+}
+
+
+/* ==============================================================================
+   SECTION 8.1: LIST OF TEACHERS SECTION (About Us)
+   Function: Modern institutional card layout katulad ng university faculty/top-achiever cards:
+   - Malaking rounded image container sa itaas
+   - Malinis na puting card na may subtle border sa ilalim
+   - Naka-left-align ang pangalan at posisyon sa ibaba ng larawan
+   ============================================================================== */
+.faculty-block {
+  margin-top: 15px;
+}
+
+.faculty-dept-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.05rem;
+  font-weight: 700;
+  color: #0c4a6e;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+  margin: 22px 0 14px 0;
+  padding-bottom: 8px;
+  border-bottom: 2px solid #e0f2fe;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.faculty-dept-heading i {
+  color: #0284c7;
+  font-size: 1rem;
+}
+
+.faculty-dept-heading-center {
+  justify-content: center;
+  text-align: center;
+}
+
+.faculty-head-wrap {
+  display: flex;
+  justify-content: center;
+  margin-top: 16px;
+}
+
+.faculty-head-card {
+  width: 100%;
+  max-width: 260px;
+}
+
+.faculty-head-card .faculty-info {
+  text-align: center;
+}
+
+.faculty-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+  gap: 20px;
+  margin-top: 16px;
+}
+
+.faculty-card {
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  overflow: hidden;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  display: flex;
+  flex-direction: column;
+}
+
+.faculty-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 12px 28px rgba(2, 132, 199, 0.18);
+  border-color: #0284c7;
+}
+
+.faculty-photo-wrap {
+  width: 100%;
+  aspect-ratio: 4 / 4.8;
+  overflow: hidden;
+  background: #ffffff;
+  border-top-left-radius: 12px;
+  border-top-right-radius: 12px;
+}
+
+.faculty-photo-placeholder {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0c4a6e 0%, #0369a1 100%);
+}
+
+.faculty-placeholder-icon {
+  font-size: 3.5rem;
+  color: rgba(255, 255, 255, 0.45);
+}
+
+.faculty-photo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  display: block;
+  cursor: pointer;
+  transition: transform 0.35s ease;
+}
+
+.faculty-card:hover .faculty-photo {
+  transform: scale(1.05);
+}
+
+.faculty-info {
+  padding: 16px 18px 20px 18px;
+  width: 100%;
+  text-align: left;
+  background: #ffffff;
+}
+
+.faculty-name {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.02rem;
+  font-weight: 700;
+  color: #0f172a;
+  line-height: 1.35;
+  margin-bottom: 6px;
+  text-transform: none;
+}
+
+.faculty-role {
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  font-size: 0.82rem;
+  color: #0284c7;
+  font-weight: 600;
+  letter-spacing: 0.3px;
+}
+
+
+/* ==============================================================================
+   SECTION 9: VIEW 3 — ANNOUNCEMENTS (School Poster Grid)
+   Function: 2-column grid ng 4 na announcement poster images.
+   ============================================================================== */
+
+/* ANNOUNCEMENTS CONTAINER CARD
+   Function: Glassmorphic card na may scrollable poster content. */
+.announcements-container-card {
+  position: absolute;
+  top: 175px;
+  left: 5%;
+  width: 90%;
+  max-width: 1200px;
+  bottom: 25px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* ANNOUNCEMENTS SCROLL BODY
+   Function: Scrollable na inner area para sa mga poster. */
+.announcements-scroll-body {
+  padding: 24px 28px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+/* POSTERS GRID LAYOUT
+   Function: 2-column grid para magkatabi ang mga poster.
+   Sa mobile, magiging 1-column (via media query). */
+.announcements-posters-grid,
+.academics-photos-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 22px;
+  align-items: stretch;
+}
+
+.academics-photos-grid {
+  margin-top: 16px;
+}
+
+/* POSTER CARD (Individual Poster Container)
+   Function: Ang frame ng bawat poster/academics image.
+   aspect-ratio: 960/678 — Ang eksaktong ratio ng Canva poster images.
+   cursor: pointer — Nagbabago ang cursor para malinaw na clickable ito. */
+.poster-card,
+.academics-photo-card {
+  aspect-ratio: 960 / 678;
+  width: 100%;
+  border-radius: 10px;
+  overflow: hidden;
+  box-shadow: 0 8px 25px rgba(0, 0, 0, 0.15);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  background: #ffffff;
+  transition: transform 0.25s ease, box-shadow 0.25s ease;
+  cursor: pointer;
+}
+
+.academics-photo-card {
+  aspect-ratio: 4 / 3;
+}
+
+/* POSTER CARD HOVER EFFECT
+   Function: Umangat ng 4px at mas matinding shadow kapag hovered. */
+.poster-card:hover,
+.academics-photo-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px rgba(2, 132, 199, 0.35);
+}
+
+/* POSTER IMAGE
+   Function: object-fit: cover para pumuno ng card nang walang white margins. */
+.poster-card-img {
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+}
+
+/* ACADEMICS: GRADE LEVELS & CURRICULUM CARDS (View 3) */
+.academics-levels-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+  margin-top: 10px;
+}
+
+.academics-level-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 22px;
+  width: 100%;
+  max-width: 100%;
+  padding: 18px 20px;
+  background: #ffffff;
+  border: 1px solid #e2e8f0;
+  border-radius: 12px;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.04);
+  overflow: hidden;
+}
+
+.academics-level-thumb {
+  width: 380px;
+  max-width: 100%;
+  aspect-ratio: 4 / 2.85;
+  flex-shrink: 0;
+  border-radius: 10px;
+  overflow: hidden;
+  cursor: pointer;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.12);
+  transition: transform 0.25s ease;
+}
+
+.academics-level-thumb:hover {
+  transform: translateY(-3px);
+}
+
+.academics-level-info {
+  flex: 1;
+}
+
+.academics-level-title {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: #0284c7;
+  margin-bottom: 6px;
+}
+
+.academics-bullet-list {
+  padding-left: 20px;
+  margin: 6px 0 8px 0;
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  font-size: 0.94rem;
+  color: #1e293b;
+  line-height: 1.65;
+}
+
+.academics-level-note {
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-style: italic;
+  color: #475569;
+  line-height: 1.5;
+  margin-top: 6px;
+}
+
+
+/* ==============================================================================
+   SECTION 9B: VIEW 4 — GALLERY (Horizontal Image Carousel / Slider)
+   Function: Nagpapakita ng isang malaking larawan sa bawat pagkakataon,
+   na may Kaliwa (<) at Kanan (>) arrow buttons at smooth horizontal slide transition
+   tulad ng website banner slider.
+   ============================================================================== */
+
+/* GALLERY CONTAINER CARD
+   Function: Transparent container — picture lang ang lumulutang nang walang puting card/background. */
+.gallery-container-card {
+  position: absolute;
+  top: 148px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;
+  width: 97%;
+  height: calc(100vh - 165px);
+  background: transparent !important;
+  backdrop-filter: none !important;
+  -webkit-backdrop-filter: none !important;
+  border: none !important;
+  border-radius: 0;
+  box-shadow: none !important;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* GALLERY CAROUSEL WRAPPER
+   Function: Sumasaklaw sa buong taas at lapad ng slider card. */
+.gallery-carousel {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  box-sizing: border-box;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CAROUSEL VIEWPORT
+   Function: Itinatago (overflow: hidden) ang ibang slides para isang larawan lang
+   ang nakikita sa screen sa bawat pagkakataon. */
+.gallery-carousel-viewport {
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+  border-radius: 10px;
+}
+
+/* CAROUSEL TRACK
+   Function: Flexbox track na naglalaman ng lahat ng slides nang pahalang.
+   Ginagalaw ng JavaScript gamit ang transform: translateX(-X%) nang may smooth transition. */
+.gallery-carousel-track {
+  display: flex;
+  width: 100%;
+  height: 100%;
+  transition: transform 0.55s cubic-bezier(0.25, 0.8, 0.25, 1);
+}
+
+/* INDIVIDUAL GALLERY SLIDE
+   Function: Bawat slide ay 100% ng viewport width at height;
+   naka-relative para ma-layer ang blurred background at sharp poster. */
+.gallery-slide {
+  position: relative;
+  width: 100%;
+  height: 100%;
+  flex: 0 0 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* BLURRED AMBIENT BACKGROUND SA BAWAT SLIDE (Tinanggal/Nakatago na) */
+.gallery-slide-bg {
+  display: none !important;
+}
+
+/* GALLERY SLIDE IMAGE
+   Function: Ipinapakita ang BUONG poster sa gitna nang walang blurred background. */
+.gallery-slide-img {
+  position: relative;
+  z-index: 2;
+  width: auto;
+  height: 100%;
+  max-width: 100%;
+  max-height: 100%;
+  object-fit: contain;
+  display: block;
+  cursor: pointer;
+  box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35);
+  border-radius: 8px;
+}
+
+/* GALLERY ARROW BUTTONS (< and >)
+   Function: Bilog na navigation buttons sa kaliwa at kanan ng slider
+   para lumipat sa nakaraan o susunod na larawan. */
+.gallery-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  background: rgba(255, 255, 255, 0.85);
+  color: #0c4a6e;
+  font-size: 1.15rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  z-index: 15;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+  transition: all 0.2s ease;
+}
+
+.gallery-arrow:hover {
+  background: #0284c7;
+  color: #ffffff;
+  transform: translateY(-50%) scale(1.08);
+}
+
+.gallery-arrow-prev {
+  left: 10px;
+}
+
+.gallery-arrow-next {
+  right: 10px;
+}
+
+/* SLIDE INDICATOR DOTS (Bottom Center)
+   Function: Maliliit na bilog sa ibaba para makita kung aling slide ang active
+   at puwedeng i-click para lumipat nang direkta. */
+.gallery-dots {
+  position: absolute;
+  bottom: 4px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  gap: 10px;
+  z-index: 15;
+}
+
+.gallery-dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(12, 74, 110, 0.3);
+  cursor: pointer;
+  transition: all 0.25s ease;
+}
+
+.gallery-dot.active {
+  background: #0284c7;
+  width: 26px;
+  border-radius: 6px;
+}
+
+
+/* ==============================================================================
+   SECTION 10: VIEW 4 — CONTACT US (Contact Info Cards Only)
+   Function: Compact na glassmorphic card na may 3 contact details.
+   Walang send message form — contacts lang ayon sa request ng user.
+   ============================================================================== */
+
+/* CONTACT CONTAINER CARD
+   Function: Compact na 2-column card (max-width: 900px). */
+.contact-container-card {
+  position: absolute;
+  top: 185px;
+  left: 0;
+  right: 0;
+  margin: 0 auto;          /* Centered horizontally */
+  width: 92%;
+  max-width: 900px;
+  bottom: 25px;
+  background: rgba(255, 255, 255, 0.78);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  border-radius: 12px;
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* CONTACT SCROLL BODY */
+.contact-scroll-body {
+  padding: 18px 22px;
+  overflow-y: auto;
+  height: 100%;
+}
+
+/* CUSTOM SCROLLBAR (Contact View) */
+.contact-scroll-body::-webkit-scrollbar {
+  width: 6px;
+}
+.contact-scroll-body::-webkit-scrollbar-track {
+  background: rgba(0, 0, 0, 0.05);
+  border-radius: 4px;
+}
+.contact-scroll-body::-webkit-scrollbar-thumb {
+  background: rgba(2, 132, 199, 0.6);
+  border-radius: 4px;
+}
+
+/* CONTACT CARD SIMPLE (Wrapper ng contact items at map) */
+.contact-card-simple {
+  width: 100%;
+}
+
+/* CONTACTS HEADING
+   Font: Poppins ExtraBold, sky blue, uppercase */
+.contact-section-heading {
+  font-family: 'Poppins', sans-serif;
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: #0284c7;
+  letter-spacing: 0.8px;
+  text-transform: uppercase;
+  margin-bottom: 12px;
+  text-align: center;
+}
+
+/* CONTACT LAYOUT GRID (2-column: Left contact cards, Right map embed) */
+.contact-layout-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 18px;
+  align-items: center;
+}
+
+.contact-info-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-cards-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.contact-map-col {
+  display: flex;
+  flex-direction: column;
+}
+
+.contact-map-col .map-embed-container {
+  flex: 1;
+  min-height: 230px;
+  margin-top: 0 !important;
+  height: 100%;
+}
+
+.contact-map-col .map-embed-container iframe {
+  height: 100% !important;
+  min-height: 230px;
+}
+
+@media (max-width: 991px) {
+  .contact-layout-grid {
+    grid-template-columns: 1fr;
+  }
+  .contact-map-col .map-embed-container {
+    min-height: 260px;
+  }
+  .contact-map-col .map-embed-container iframe {
+    min-height: 260px;
+  }
+}
+
+/* CONTACT INFO CARD (Individual Row: Icon + Label + Value)
+   Function: Ang bawat contact detail ay nasa isang rounded card
+   na may icon sa kaliwa at text sa kanan. */
+.c-info-card {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  background: #ffffff;
+  border: 1.2px solid #0284c7;
+  border-radius: 8px;
+  padding: 5px 12px;
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+/* CONTACT CARD HOVER EFFECT
+   Function: Umangat ng 2px at mas matinding shadow kapag hovered. */
+.c-info-card:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(2, 132, 199, 0.2);
+}
+
+/* CONTACT CARD ICON (Circle with Icon Inside)
+   Function: Bilog na icon container (📍 ✉️).
+   Light blue background sa default, dark blue sa Facebook. */
+.c-card-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  background: #e0f2fe;
+  color: #0284c7;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+/* FACEBOOK ICON SPECIAL COLOR
+   Function: Blue background at white icon para sa Facebook branding. */
+.c-card-icon.fb-icon {
+  background: #1877f2;
+  color: #ffffff;
+}
+
+/* CONTACT CARD CONTENT (Label + Value) */
+.c-card-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0px;
+}
+
+/* CONTACT LABEL (Small uppercase label)
+   Font: Open Sans / Poppins */
+.c-label {
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  font-size: 0.68rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  color: #64748b;
+  letter-spacing: 0.4px;
+  line-height: 1.1;
+}
+
+/* CONTACT VALUE (Bold text: Address value)
+   Font: Open Sans / Poppins */
+.c-value {
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: #0f172a;
+  line-height: 1.25;
+}
+
+/* CONTACT LINK (Email & Facebook links) */
+.c-link {
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  font-size: 0.88rem;
+  font-weight: 700;
+  color: #0284c7;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  line-height: 1.25;
+}
+}
+
+/* CONTACT LINK (Clickable: Email at Facebook links)
+   Font: Open Sans / Poppins */
+.c-link {
+  font-family: 'Open Sans', 'Poppins', sans-serif;
+  font-size: 0.92rem;
+  font-weight: 800;
+  color: #0284c7;
+  text-decoration: none;
+  transition: color 0.2s ease;
+  word-break: break-word;
+}
+
+/* Function: Kapag hovered, nagi-dark blue at may underline */
+.c-link:hover {
+  color: #0369a1;
+  text-decoration: underline;
+}
+
+
+/* ==============================================================================
+   SECTION 11: POSTER LIGHTBOX MODAL (Fullscreen Popup Viewer)
+   Function: Kapag ni-click ang poster, nagbubukas ang fullscreen dark overlay
+   na may pinalaking poster image para mas mabasa ang content.
+   ============================================================================== */
+
+/* MODAL OVERLAY (Dark Background)
+   Function: Ang madilim na fullscreen background (92% opacity).
+   display: none — Nakatago by default.
+   z-index: 2000 — Nasa pinaka-ibabaw ng lahat. */
+.poster-modal-overlay {
+  display: none;
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  background: rgba(15, 23, 42, 0.92);
+  z-index: 2000;
+  align-items: center;
+  justify-content: center;
+  padding: 20px;
+}
+
+/* MODAL ACTIVE STATE
+   Function: display: flex — Lumalabas ang modal kapag may 'active' class. */
+.poster-modal-overlay.active {
+  display: flex;
+}
+
+/* MODAL BOX (Centered Image Container) */
+.poster-modal-box {
+  position: relative;
+  max-width: 820px;
+  width: 100%;
+  max-height: 90vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+/* CLOSE BUTTON (X sa upper-right)
+   Function: Circular na button para isara ang modal. */
+.modal-close-btn {
+  position: absolute;
+  top: -45px;
+  right: 0;
+  background: rgba(255, 255, 255, 0.2);
+  border: none;
+  color: #ffffff;
+  font-size: 2rem;
+  cursor: pointer;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.2s ease;
+}
+
+.modal-close-btn:hover {
+  background: rgba(255, 255, 255, 0.4);
+}
+
+/* MODAL IMAGE WRAPPER
+   Function: Container ng pinalaking poster image. */
+.poster-modal-img-wrap {
+  width: 100%;
+  max-height: 85vh;
+  overflow: hidden;
+  border-radius: 8px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.6);
+}
+
+/* MODAL IMAGE
+   Function: object-fit: contain — Buong poster na walang cropping. */
+.poster-modal-img-wrap img {
+  width: 100%;
+  height: auto;
+  max-height: 85vh;
+  object-fit: contain;
+  display: block;
+}
+
+
+/* ==============================================================================
+   SECTION 12: MOBILE HAMBURGER MENU BUTTON
+   Function: Ang 3-line hamburger button na lumalabas sa phones at tablets.
+   Sa desktop (> 991px), nakatago ito (display: none).
+   Kapag pinindot, nag-aanimation ang 3 bars upang maging "X" icon.
+   ============================================================================== */
+
+/* HAMBURGER BUTTON (Default: Hidden on Desktop) */
+.mobile-menu-btn {
+  display: none;             /* Hindi lumalabas sa desktop */
+  background: rgba(255, 255, 255, 0.85);
+  border: 1px solid rgba(2, 132, 199, 0.4);
+  border-radius: 6px;
+  cursor: pointer;
+  padding: 8px 10px;
+  flex-direction: column;
+  justify-content: space-around;
+  width: 42px;
+  height: 38px;
+  z-index: 100;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+}
+
+/* HAMBURGER BARS (3 horizontal lines) */
+.mobile-menu-btn .bar {
+  width: 100%;
+  height: 3px;
+  background-color: #0284c7;
+  border-radius: 2px;
+  transition: all 0.3s ease;
+}
+
+/* HAMBURGER → X ANIMATION
+   Function: Kapag active, nag-aaanimation ang 3 bars:
+   Bar 1: Umuusad pababa at nag-rorotate 45°
+   Bar 2: Nawawala (opacity: 0)
+   Bar 3: Umuusad pataas at nag-rorotate -45° */
+.mobile-menu-btn.active .bar:nth-child(1) {
+  transform: translateY(7px) rotate(45deg);
+}
+.mobile-menu-btn.active .bar:nth-child(2) {
+  opacity: 0;
+}
+.mobile-menu-btn.active .bar:nth-child(3) {
+  transform: translateY(-7px) rotate(-45deg);
+}
+
+
+/* ==============================================================================
+   SECTION 13: RESPONSIVE DESIGN — MEDIA QUERIES
+   Function: Nag-aadjust ang layout depende sa laki ng screen.
+   
+   BREAKPOINTS:
+   1. 992px - 1280px → Laptops & Medium Desktops
+   2. ≤ 991px        → Tablets & Phones (Major Responsive Overhaul)
+   3. 601px - 991px  → Tablets Only
+   4. ≤ 600px        → Mobile Phones Only
+   ============================================================================== */
+
+
+/* --- LAPTOPS & MEDIUM DESKTOPS (992px to 1280px) ---
+   Function: Bahagyang pinaliliit ang header, logo, at values section. */
+@media (max-width: 1280px) and (min-width: 992px) {
+  .header-container-wrapper {
+    top: 44px;
+    max-width: 940px;
+  }
+
+  .school-logo-overlap {
+    width: 95px;
+    height: 95px;
+    margin-right: -40px;
+  }
+
+  .glass-header-box {
+    padding: 10px 24px 10px 55px;
+  }
+
+  .school-main-name {
+    font-size: clamp(1.35rem, 2.2vw, 1.9rem);
+  }
+
+  .school-sub-name {
+    font-size: 1.35rem;
+  }
+
+  .left-welcome-section {
+    top: 36%;
+    width: min(70%, calc(91% - 255px));
+  }
+
+  .welcome-text {
+    font-size: 2rem;
+  }
+
+  .right-values-section {
+    top: 30%;
+    width: auto;
+    max-width: 260px;
+  }
+
+  .circle-badge {
+    width: 36px;
+    height: 36px;
+    font-size: 1.15rem;
+  }
+
+  .value-text {
+    font-size: 1.05rem;
+  }
+
+  .about-container-card,
+  .announcements-container-card,
+  .gallery-container-card {
+    top: 150px;
+  }
+}
+
+
+/* --- TABLETS & MOBILE SCREENS (≤ 991px) ---
+   Function: MALAKING OVERHAUL — ang layout ay nagiging scrollable at stacked.
+   - Naka-scroll na ang page (hindi na fullscreen slides)
+   - Hamburger menu ang lumalabas
+   - Nag-iistack ang left/right sections vertically
+   - Ang mga cards ay naka-relative position na */
+@media (max-width: 991px) {
+
+  /* Enable scrolling sa body (sa desktop, naka-hidden) */
+  html, body {
+    overflow-y: auto !important;
+    height: auto !important;
+    min-height: 100vh;
+  }
+
+  /* Page wrapper: Stacked layout na hindi fullscreen */
+  .page-wrapper {
+    height: auto !important;
+    min-height: 100vh;
+    display: block;
+    position: relative;
+    padding-bottom: 40px;
+  }
+
+  /* Hero screen: Scrollable na */
+  .hero-screen {
+    height: auto !important;
+    min-height: 100vh;
+    display: block;
+    position: relative;
+    padding-top: 65px;       /* Space para sa fixed nav bar */
+    overflow: visible;
+  }
+
+  /* Background gate photo: Naka-fixed sa likod habang nag-scroll */
+  .bg-gate {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    z-index: 1;
+  }
+
+  /* NAVIGATION: Fixed na white bar sa tuktok + hamburger menu */
+  .top-nav {
+    position: fixed !important;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: rgba(255, 255, 255, 0.92) !important;
+    backdrop-filter: blur(12px);
+    -webkit-backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(2, 132, 199, 0.2);
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    padding: 0 20px;
+    z-index: 1000;
+  }
+
+  /* Show hamburger button sa mobile */
+  .mobile-menu-btn {
+    display: flex;
+  }
+
+  /* NAVIGATION DRAWER (Slide-down menu)
+     Function: Naka-hide by default (translateY(-150%)).
+     Kapag may class na "open", bumababa sa translateY(0). */
+  .nav-links {
+    position: fixed;
+    top: 60px;
+    left: 0;
+    width: 100%;
+    background: rgba(12, 74, 110, 0.97);
+    backdrop-filter: blur(16px);
+    -webkit-backdrop-filter: blur(16px);
+    flex-direction: column;
+    align-items: center;
+    padding: 24px 15px;
+    gap: 16px;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.35);
+    transform: translateY(-150%);     /* Nakatago sa taas */
+    transition: transform 0.3s cubic-bezier(0.16, 1, 0.3, 1);
+    z-index: 999;
+  }
+
+  /* Function: Bumababa ang menu kapag may class na "open" */
+  .nav-links.open {
+    transform: translateY(0);
+  }
+
+  /* Nav links: White text sa dark blue background */
+  .nav-link {
+    color: #ffffff !important;
+    font-size: 1.2rem;
+    letter-spacing: 2px;
+    text-shadow: none;
+    padding: 8px 16px;
+    width: 100%;
+    text-align: center;
+    border-radius: 6px;
+  }
+
+  .nav-link:hover,
+  .nav-link.active {
+    background: rgba(255, 255, 255, 0.15);
+    color: #38bdf8 !important;
+  }
+
+  .nav-links .nav-link::after {
+    background: #ffffff !important;
+    bottom: 2px;
+  }
+
+  /* HEADER: Naka-relative na (hindi absolute) */
+  .header-container-wrapper {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 92% !important;
+    margin: 15px auto !important;
+    z-index: 10;
+  }
+
+  /* PAGE VIEWS: Naka-relative na (stacked flow) */
+  .page-view {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 100% !important;
+    height: auto !important;
+    display: none;
+  }
+
+  .page-view.active {
+    display: block !important;
+  }
+
+  /* HOME VIEW: Left at Right sections na naka-stack vertically */
+  .left-welcome-section {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 92% !important;
+    max-width: none !important;
+    margin: 20px auto 15px auto !important;
+    align-items: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+
+  .welcome-banner {
+    margin-left: auto !important;
+    margin-right: auto !important;
+    align-self: center !important;
+  }
+
+  .welcome-description-box {
+    padding: 16px 18px !important;
+    clip-path: none !important;
+    border-radius: 8px !important;
+    border: 1px solid rgba(255, 255, 255, 0.7) !important;
+    text-align: center !important;
+  }
+
+  /* Sa ≤991px, centered na ang text */
+  .welcome-description-box p {
+    font-size: clamp(0.86rem, 1.8vw, 0.95rem) !important;
+    font-weight: 600 !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    text-align: center !important;
+    text-align-last: center !important;
+    -webkit-hyphens: none !important;
+    hyphens: none !important;
+  }
+
+  .welcome-description-box p span {
+    white-space: normal !important;
+    display: inline !important;
+  }
+
+  .welcome-description-box p br {
+    display: none !important;
+  }
+
+  .right-values-section {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    width: 92% !important;
+    max-width: none !important;
+    margin: 15px auto 30px auto !important;
+    align-items: center !important;
+    display: flex !important;
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+
+  .values-list {
+    align-items: center !important;
+    padding-left: 18px !important;
+  }
+
+  .value-item {
+    align-self: center !important;
+  }
+
+  /* SVG wave line: Tinatago sa mobile */
+  .values-wave-line {
+    display: none;
+  }
+
+  /* ABOUT, ANNOUNCEMENTS, GALLERY & CONTACT CARDS: Naka-relative na */
+  .about-container-card,
+  .announcements-container-card,
+  .gallery-container-card,
+  .contact-container-card {
+    position: relative !important;
+    top: auto !important;
+    left: auto !important;
+    width: 92% !important;
+    margin: 15px auto 30px auto !important;
+    bottom: auto !important;
+    height: auto !important;
+    max-height: none !important;
+  }
+
+  .about-scroll-body,
+  .announcements-scroll-body,
+  .contact-scroll-body {
+    overflow-y: visible !important;
+    height: auto !important;
+    padding: 20px;
+  }
+
+  /* Gallery Carousel: Responsive para sa tablet/phone */
+  .gallery-carousel {
+    padding: 0 0 34px 0;
+    min-height: 0;
+    height: auto !important;
+  }
+
+  .gallery-slide-bg {
+    display: none;
+  }
+
+  .gallery-slide-img {
+    width: 100%;
+    height: auto;
+    max-height: 75vh;
+    object-fit: contain;
+    box-shadow: none;
+  }
+
+  .gallery-arrow {
+    width: 34px;
+    height: 34px;
+    font-size: 0.95rem;
+  }
+
+  /* Contact: Smaller sa mobile */
+  .contact-card-simple {
+    padding: 0 !important;
+  }
+
+  .c-info-card {
+    padding: 7px 10px !important;
+    gap: 10px !important;
+  }
+
+  .c-card-icon {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .c-value,
+  .c-link {
+    font-size: 0.82rem !important;
+  }
+}
+
+
+/* --- TABLETS ONLY (601px to 991px) ---
+   Function: Specific adjustments para sa medium-sized tablets. */
+@media (min-width: 601px) and (max-width: 991px) {
+  .header-container-wrapper {
+    max-width: 720px;
+  }
+
+  .school-logo-overlap {
+    width: 90px;
+    height: 90px;
+    margin-right: -36px;
+  }
+
+  .glass-header-box {
+    padding: 12px 24px 12px 55px;
+  }
+
+  .school-main-name {
+    font-size: 1.5rem;
+  }
+
+  .school-sub-name {
+    font-size: 1.25rem;
+  }
+
+  /* Posters & Academics Photos: 2-column sa tablets */
+  .announcements-posters-grid,
+  .academics-photos-grid {
+    grid-template-columns: repeat(2, 1fr) !important;
+    gap: 16px;
+  }
+
+  .academics-level-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+  }
+
+  .academics-level-thumb {
+    width: 100% !important;
+    max-width: 100% !important;
+  }
+}
+
+
+/* --- MOBILE PHONES ONLY (≤ 600px) ---
+   Function: Pinaka-maliit na screen — lahat naka-stack vertically.
+   Logos naka-center, fonts pinaliliit, 1-column posters. */
+@media (max-width: 600px) {
+
+  /* Header: Logo sa taas, text sa baba (column layout) */
+  .header-container-wrapper {
+    flex-direction: column !important;
+    align-items: center !important;
+    margin-top: 10px !important;
+  }
+
+  /* Logo: Mas maliit at naka-center sa mobile */
+  .school-logo-overlap {
+    width: 76px !important;
+    height: 76px !important;
+    margin: 0 auto -20px auto !important;
+    position: relative;
+    z-index: 30;
+  }
+
+  .glass-header-box {
+    width: 100% !important;
+    padding: 26px 14px 14px 14px !important;
+    text-align: center !important;
+    border-radius: 8px;
+  }
+
+  .school-title-area {
+    align-items: center;
+  }
+
+  /* School name: 2 balanced lines at centered sa phone */
+  .school-main-name {
+    font-size: 1.15rem !important;
+    letter-spacing: 0.5px;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 2px !important;
+    line-height: 1.15 !important;
+  }
+
+  .school-main-name span {
+    white-space: normal !important;
+    text-align: center !important;
+    width: 100% !important;
+  }
+
+  .school-main-name .title-part-2 {
+    font-size: 0.98rem !important;
+  }
+
+  .school-sub-name {
+    font-size: 1rem !important;
+    letter-spacing: 0.8px;
+  }
+
+  /* Welcome banner: Mas maliit */
+  .welcome-banner {
+    padding: 6px 36px 6px 18px !important;
+  }
+
+  .welcome-text {
+    font-size: 1.85rem !important;
+    letter-spacing: 2px !important;
+  }
+
+  .welcome-description-box {
+    padding: 14px 16px !important;
+  }
+
+  /* Sa mobile: tanggalin ang forced line breaks, natural flow na lang ang text */
+  .welcome-description-box p {
+    font-size: 0.86rem !important;
+    font-weight: 600 !important;
+    text-align: justify !important;
+    -webkit-hyphens: auto !important;
+    hyphens: auto !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+    white-space: normal !important;
+    word-spacing: normal !important;
+  }
+
+  /* Alisin ang nowrap sa spans para sa mobile */
+  .welcome-description-box p span {
+    white-space: normal !important;
+    display: inline !important;
+  }
+
+  /* Itago ang forced line breaks (<br>) sa mobile */
+  .welcome-description-box p br {
+    display: none !important;
+  }
+
+  /* Core values ribbons: Mas maliit sa phone, naka-center */
+  .circle-badge {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 1rem !important;
+    line-height: 1 !important;
+  }
+
+  .value-item {
+    align-self: center !important;
+  }
+
+  /* Ribbon boxes: Mas mahaba para mas makita ang mga salita */
+  .ribbon-box {
+    padding: 3px 28px 3px 14px !important;
+    margin-left: -10px !important;
+    min-width: 200px !important;
+    max-width: 280px !important;
+    clip-path: polygon(0% 0%, 88% 0%, 100% 50%, 88% 100%, 0% 100%) !important;
+  }
+
+  .value-text {
+    font-size: 0.85rem !important;
+  }
+
+  /* Announcements & Academics Photos: 1-column sa phone */
+  .announcements-posters-grid,
+  .academics-photos-grid {
+    grid-template-columns: 1fr !important;
+    gap: 16px !important;
+  }
+
+  .academics-level-card {
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding: 12px !important;
+    gap: 14px !important;
+  }
+
+  .academics-level-thumb {
+    width: 100% !important;
+    max-width: 100% !important;
+    flex-shrink: 1 !important;
+  }
+
+  .about-block {
+    padding: 14px 12px !important;
+  }
+
+  /* Gallery Carousel: Mas compact na padding sa phone */
+  .gallery-carousel {
+    padding: 0 0 30px 0 !important;
+    min-height: 180px;
+  }
+
+  .gallery-arrow {
+    width: 30px !important;
+    height: 30px !important;
+    font-size: 0.85rem !important;
+  }
+
+  .gallery-arrow-prev {
+    left: 4px !important;
+  }
+
+  .gallery-arrow-next {
+    right: 4px !important;
+  }
+
+  /* Mission/Vision: 1-column sa phone */
+  .mv-grid {
+    grid-template-columns: 1fr !important;
+  }
+
+  /* About scroll body: Mas maliit na padding */
+  .about-scroll-body {
+    padding: 14px !important;
+  }
+
+  .about-section-heading {
+    font-size: 1.1rem !important;
+  }
+
+  .academics-level-title {
+    font-size: 0.98rem !important;
+  }
+
+  .academics-bullet-list {
+    font-size: 0.88rem !important;
+    padding-left: 16px !important;
+  }
+}
+
+/* --- SHORT VIEWPORT / HEAVY ZOOM SAFETY (Desktop height <= 470px) --- */
+@media (max-height: 470px) and (min-width: 992px) {
+  html, body {
+    overflow-y: auto;
+    height: auto;
+    min-height: 100vh;
+  }
+
+  .page-wrapper {
+    height: auto;
+    min-height: 470px;
+  }
+
+  .hero-screen {
+    min-height: 470px;
+  }
+}

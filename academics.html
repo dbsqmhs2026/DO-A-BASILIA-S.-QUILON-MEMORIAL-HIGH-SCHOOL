@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Academics | Doña Basilia S. Quilon Memorial High School</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css?v=20261211_v11">
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <nav class="top-nav">
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+        <span class="bar"></span>        <span class="bar"></span>        <span class="bar"></span>      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">HOME</a></li>
+        <li><a href="about.html" class="nav-link">ABOUT US</a></li>
+        <li><a href="academics.html" class="nav-link active">ACADEMICS</a></li>
+        <li><a href="announcements.html" class="nav-link">ANNOUNCEMENTS</a></li>
+        <li><a href="gallery.html" class="nav-link">GALLERY</a></li>
+        <li><a href="contact.html" class="nav-link">CONTACT US</a></li>
+      </ul>
+    </nav>
+
+    <main class="hero-screen">
+
+      <img src="school/school_gate_full.jpg?v=20261127_bg_blurred" alt="Doña Basilia S. Quilon Memorial High School Gate" class="bg-gate">
+
+      <div class="header-container-wrapper">
+        <img src="school/logo.png" alt="DBSQMHS Logo" class="school-logo-overlap">
+
+        <div class="glass-header-box">
+          <div class="school-title-area">
+            <h1 class="school-main-name">
+              <span class="title-part-1">DOÑA BASILIA S. QUILON</span>
+              <span class="title-part-2">MEMORIAL HIGH SCHOOL</span>
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-view active" id="academics-view">
+        <div class="about-container-card">
+          <div class="about-scroll-body">
+
+            <div class="about-block">
+              <h3 class="about-section-heading">ACADEMIC PROGRAMS</h3>
+              <p class="about-text" id="academicsIntroP">
+                Doña Basilia S. Quilon Memorial High School (DBSQMHS) offers Secondary Education programs under the Department of Education (DepEd), covering both Junior High School and Senior High School levels.
+              </p>
+            </div>
+
+            <div class="about-block">
+              <h3 class="about-section-heading">GRADE LEVELS (7–12)</h3>
+              <div class="academics-levels-stack">
+
+                <div class="academics-level-card">
+                  <div class="academics-level-thumb">
+                    <img src="school/academics_jhs_class_1.jpg?v=20261202_v2" alt="Junior High School" class="poster-card-img poster-trigger" data-img="school/academics_jhs_class_1.jpg?v=20261202_v2" id="jhsImg">
+                  </div>
+                  <div class="academics-level-info">
+                    <h4 class="academics-level-title" id="jhsTitle">Junior High School</h4>
+                    <ul class="academics-bullet-list" id="jhsBullets">
+                      <li><strong>Grade 7</strong> – First Year</li>
+                      <li><strong>Grade 8</strong> – Second Year</li>
+                      <li><strong>Grade 9</strong> – Third Year</li>
+                      <li><strong>Grade 10</strong> – Fourth Year</li>
+                    </ul>
+                    <p class="academics-level-note" id="jhsNote">Builds students' basic knowledge, skills, and confidence.</p>
+                  </div>
+                </div>
+
+                <div class="academics-level-card">
+                  <div class="academics-level-thumb">
+                    <img src="school/academics_tvl_class_1.jpg?v=20261203_v5" alt="Senior High School" class="poster-card-img poster-trigger" data-img="school/academics_tvl_class_1.jpg?v=20261203_v5" id="shsImg">
+                  </div>
+                  <div class="academics-level-info">
+                    <h4 class="academics-level-title" id="shsTitle">Senior High School</h4>
+                    <ul class="academics-bullet-list" id="shsBullets">
+                      <li><strong>Grade 11</strong> – First Year</li>
+                      <li><strong>Grade 12</strong> – Second Year</li>
+                    </ul>
+                    <p class="academics-level-note" id="shsNote">Prepares students for college, employment, and future opportunities.</p>
+                  </div>
+                </div>
+
+              </div>
+            </div>
+
+            <div class="about-block">
+              <h3 class="about-section-heading">CURRICULUM</h3>
+
+              <h4 class="faculty-dept-heading"><i class="fa-solid fa-graduation-cap"></i> Junior High School Curriculum</h4>
+              <ul class="academics-bullet-list" id="jhsCurriculumBullets">
+                <li>English</li>
+                <li>Filipino</li>
+                <li>Mathematics</li>
+                <li>Science</li>
+                <li>Araling Panlipunan</li>
+                <li>Technology and Livelihood Education (TLE)</li>
+                <li>Music, Arts, Physical Education, and Health (MAPEH)</li>
+                <li>Values Education</li>
+              </ul>
+
+              <h4 class="faculty-dept-heading" style="margin-top: 28px;"><i class="fa-solid fa-user-graduate"></i> Senior High School Curriculum</h4>
+              <ul class="academics-bullet-list" id="shsCurriculumBullets">
+                <li>Tech Pro</li>
+                <li>Academics</li>
+              </ul>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </main>
+  </div>
+
+  <div class="poster-modal-overlay" id="posterModal">
+    <div class="poster-modal-box">
+      <button class="modal-close-btn" id="closePosterModal" aria-label="Close Poster">&times;</button>
+
+      <div class="poster-modal-img-wrap">
+        <img src="school/announcement_convergence.jpg" alt="Announcement Poster" id="modalPosterImg">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261213_v12"></script>
+</body>
+</html>

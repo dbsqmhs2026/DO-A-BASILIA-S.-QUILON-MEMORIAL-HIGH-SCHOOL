@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Contact Us | Doña Basilia S. Quilon Memorial High School</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <link rel="stylesheet" href="styles.css?v=20261211_v11">
+</head>
+<body>
+
+  <div class="page-wrapper">
+
+    <nav class="top-nav">
+
+      <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle Navigation Menu">
+        <span class="bar"></span>        <span class="bar"></span>        <span class="bar"></span>      </button>
+
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">HOME</a></li>
+        <li><a href="about.html" class="nav-link">ABOUT US</a></li>
+        <li><a href="academics.html" class="nav-link">ACADEMICS</a></li>
+        <li><a href="announcements.html" class="nav-link">ANNOUNCEMENTS</a></li>
+        <li><a href="gallery.html" class="nav-link">GALLERY</a></li>
+        <li><a href="contact.html" class="nav-link active">CONTACT US</a></li>
+      </ul>
+    </nav>
+
+    <main class="hero-screen">
+
+      <img src="school/school_gate_full.jpg?v=20261127_bg_blurred" alt="Doña Basilia S. Quilon Memorial High School Gate" class="bg-gate">
+
+      <div class="header-container-wrapper">
+        <img src="school/logo.png" alt="DBSQMHS Logo" class="school-logo-overlap">
+
+        <div class="glass-header-box">
+          <div class="school-title-area">
+            <h1 class="school-main-name">
+              <span class="title-part-1">DOÑA BASILIA S. QUILON</span>
+              <span class="title-part-2">MEMORIAL HIGH SCHOOL</span>
+            </h1>
+          </div>
+        </div>
+      </div>
+
+      <div class="page-view active" id="contact-view">
+
+        <div class="contact-container-card">
+          <div class="contact-scroll-body">
+
+            <div class="contact-card-simple">
+
+              <div class="contact-layout-grid">
+                <!-- Column 1: Contact Cards Stack (All 4 cards) -->
+                <div class="contact-info-col">
+                  <h3 class="contact-section-heading">CONTACTS</h3>
+                  <div class="contact-cards-stack">
+
+                    <div class="c-info-card">
+                      <div class="c-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+                      <div class="c-card-content">
+                        <span class="c-label">School Address:</span>
+                        <strong class="c-value" id="contactAddress">Bagong Sirang, Pili Camarines Sur</strong>
+                      </div>
+                    </div>
+
+                    <div class="c-info-card">
+                      <div class="c-card-icon"><i class="fa-solid fa-envelope"></i></div>
+                      <div class="c-card-content">
+                        <span class="c-label">Email:</span>
+                        <a href="mailto:309719@deped.gov.ph" class="c-link" id="contactEmail">309719@deped.gov.ph</a>
+                      </div>
+                    </div>
+
+                    <div class="c-info-card">
+                      <div class="c-card-icon fb-icon"><i class="fa-brands fa-facebook-f"></i></div>
+                      <div class="c-card-content">
+                        <span class="c-label">Facebook Page:</span>
+                        <a href="https://www.facebook.com/DBSQMHS309719" target="_blank" rel="noopener" class="c-link" id="contactFb">Doña Basilia S. Quilon Memorial High School - 309719</a>
+                      </div>
+                    </div>
+
+                  </div>
+                </div>
+
+                <!-- Column 2: Embedded Google Maps Interactive View -->
+                <div class="contact-map-col">
+                  <h3 class="contact-section-heading">LOCATION MAP</h3>
+                  <div class="map-embed-container" id="mapEmbedContainer" style="position: relative; border-radius: 12px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,0,0,0.15); border: 1px solid rgba(255,255,255,0.2); height: calc(100% - 32px);">
+                    <div id="mapOverlay" style="position: absolute; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.15); display: flex; align-items: center; justify-content: center; color: white; font-family: 'Poppins', sans-serif; font-weight: 600; cursor: pointer; z-index: 5;">
+                      <span style="background: rgba(2, 132, 199, 0.95); padding: 8px 16px; border-radius: 8px; box-shadow: 0 4px 12px rgba(0,0,0,0.3); font-size: 0.9rem;">Click to Interact with Map</span>
+                    </div>
+                    <iframe id="mapIframe" title="Doña Basilia S. Quilon Memorial High School Map Location" width="100%" height="100%" style="border:0; pointer-events: none; min-height: 310px;" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://maps.google.com/maps?q=Do%C3%B1a+Basilia+S.+Quilon+Memorial+High+School+Pili+Camarines+Sur&output=embed"></iframe>
+                  </div>
+                </div>
+              </div>
+
+              <script>
+                const mapContainer = document.getElementById('mapEmbedContainer');
+                const mapIframe = document.getElementById('mapIframe');
+                const mapOverlay = document.getElementById('mapOverlay');
+                if (mapContainer && mapIframe && mapOverlay) {
+                  mapContainer.addEventListener('click', function() {
+                    mapIframe.style.pointerEvents = 'auto';
+                    mapOverlay.style.display = 'none';
+                  });
+                  mapContainer.addEventListener('mouseleave', function() {
+                    mapIframe.style.pointerEvents = 'none';
+                    mapOverlay.style.display = 'flex';
+                  });
+                }
+              </script>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+    </main>
+  </div>
+
+  <div class="poster-modal-overlay" id="posterModal">
+    <div class="poster-modal-box">
+      <button class="modal-close-btn" id="closePosterModal" aria-label="Close Poster">&times;</button>
+
+      <div class="poster-modal-img-wrap">
+        <img src="school/announcement_convergence.jpg" alt="Announcement Poster" id="modalPosterImg">
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js?v=20261211_v11"></script>
+</body>
+</html>

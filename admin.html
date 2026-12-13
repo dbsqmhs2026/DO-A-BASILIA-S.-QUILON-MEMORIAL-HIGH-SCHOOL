@@ -1,0 +1,1259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin Dashboard | Doña Basilia S. Quilon Memorial High School</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Open+Sans:wght@400;500;600;700&family=Poppins:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <link rel="stylesheet" href="styles.css?v=20261211_v11">
+  <style>
+    html, body {
+      overflow-y: auto !important;
+      height: auto !important;
+      min-height: 100vh;
+    }
+    .page-wrapper {
+      height: auto !important;
+      min-height: 100vh;
+      display: block;
+      position: relative;
+    }
+    .hero-screen {
+      height: auto !important;
+      min-height: 100vh;
+      display: block;
+      position: relative;
+      padding: 80px 0 50px 0;
+      overflow: visible !important;
+    }
+    .bg-gate {
+      position: fixed !important;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      z-index: 1;
+    }
+    .admin-container {
+      position: relative;
+      max-width: 1000px;
+      margin: 20px auto;
+      background: rgba(255, 255, 255, 0.92);
+      backdrop-filter: blur(12px);
+      border-radius: 12px;
+      padding: 30px;
+      box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+      z-index: 20;
+    }
+    .admin-title {
+      font-family: 'Poppins', sans-serif;
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: #0284c7;
+      margin-bottom: 20px;
+      text-align: center;
+      text-transform: uppercase;
+    }
+    .admin-section {
+      background: rgba(255, 255, 255, 0.85);
+      border: 1px solid rgba(2, 132, 199, 0.25);
+      border-radius: 8px;
+      padding: 20px;
+      margin-bottom: 20px;
+    }
+    .admin-section h3 {
+      font-family: 'Poppins', sans-serif;
+      color: #0c4a6e;
+      margin-bottom: 15px;
+      font-size: 1.2rem;
+    }
+    .form-group {
+      margin-bottom: 15px;
+    }
+    .form-group label {
+      display: block;
+      font-weight: 600;
+      margin-bottom: 5px;
+      color: #334155;
+    }
+    .form-text-hint {
+      font-size: 0.85rem;
+      color: #64748b;
+      margin-top: 4px;
+      font-style: italic;
+    }
+    .form-group input, .form-group select, .form-group textarea {
+      width: 100%;
+      padding: 10px 14px;
+      border: 1px solid #cbd5e1;
+      border-radius: 6px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 0.95rem;
+      background: #fff;
+    }
+    .form-group textarea {
+      min-height: 100px;
+      resize: vertical;
+    }
+    .img-preview {
+      margin-top: 10px;
+      max-width: 150px;
+      max-height: 150px;
+      border-radius: 6px;
+      border: 1px solid #cbd5e1;
+      display: none;
+      object-fit: cover;
+    }
+    .btn-admin {
+      background: #0284c7;
+      color: white;
+      border: none;
+      padding: 10px 20px;
+      font-weight: 700;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+    .btn-admin:hover {
+      background: #0369a1;
+    }
+    .btn-danger {
+      background: #dc2626;
+    }
+    .btn-danger:hover {
+      background: #b91c1c;
+    }
+    .success-msg {
+      color: #16a34a;
+      font-weight: 600;
+      margin-top: 10px;
+      display: none;
+    }
+    .back-home {
+      display: inline-block;
+      margin-bottom: 20px;
+      color: #0284c7;
+      text-decoration: none;
+      font-weight: 600;
+    }
+    .back-home:hover {
+      text-decoration: underline;
+    }
+    .teacher-item-row, .item-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      background: #f8fafc;
+      padding: 10px 15px;
+      border-radius: 6px;
+      border: 1px solid #e2e8f0;
+      margin-bottom: 10px;
+    }
+    .teacher-info-flex, .item-info-flex {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+    .teacher-thumb, .item-thumb {
+      width: 50px !important;
+      height: 50px !important;
+      min-width: 50px !important;
+      min-height: 50px !important;
+      max-width: 50px !important;
+      max-height: 50px !important;
+      border-radius: 50% !important;
+      object-fit: cover !important;
+      border: 1px solid #cbd5e1 !important;
+      display: block !important;
+    }
+    .item-thumb {
+      border-radius: 6px !important;
+    }
+    .admin-tabs-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      background: #f1f5f9;
+      padding: 12px;
+      border-radius: 8px;
+      margin-bottom: 25px;
+      border: 1px solid #cbd5e1;
+    }
+    .admin-tab-btn {
+      background: #ffffff;
+      color: #0369a1;
+      border: 1px solid #0284c7;
+      padding: 8px 16px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border-radius: 6px;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-family: 'Poppins', sans-serif;
+    }
+    .admin-tab-btn:hover, .admin-tab-btn.active {
+      background: #0284c7;
+      color: #ffffff;
+    }
+    .admin-tab-pane {
+      display: none;
+    }
+    .admin-tab-pane.active {
+      display: block;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="page-wrapper">
+    <nav class="top-nav">
+      <ul class="nav-links" id="navLinks">
+        <li><a href="index.html" class="nav-link">HOME</a></li>
+        <li><a href="about.html" class="nav-link">ABOUT US</a></li>
+        <li><a href="academics.html" class="nav-link">ACADEMICS</a></li>
+        <li><a href="announcements.html" class="nav-link">ANNOUNCEMENTS</a></li>
+        <li><a href="gallery.html" class="nav-link">GALLERY</a></li>
+        <li><a href="contact.html" class="nav-link">CONTACT US</a></li>
+      </ul>
+    </nav>
+
+    <main class="hero-screen">
+      <img src="school/school_gate_full.jpg?v=20261127_bg_blurred" alt="School Gate" class="bg-gate">
+
+      <div class="admin-container">
+        <a href="index.html" class="back-home"><i class="fa-solid fa-arrow-left"></i> Back to Website</a>
+        <h2 class="admin-title"><i class="fa-solid fa-user-shield"></i> Complete Admin Control Center</h2>
+
+        <div class="admin-tabs-bar">
+          <button type="button" class="admin-tab-btn active" data-target="pane-announcements"><i class="fa-solid fa-bullhorn"></i> Announcements</button>
+          <button type="button" class="admin-tab-btn" data-target="pane-gallery"><i class="fa-solid fa-images"></i> Gallery</button>
+          <button type="button" class="admin-tab-btn" data-target="pane-teachers"><i class="fa-solid fa-chalkboard-user"></i> Teachers</button>
+          <button type="button" class="admin-tab-btn" data-target="pane-home"><i class="fa-solid fa-house"></i> Home Welcome</button>
+          <button type="button" class="admin-tab-btn" data-target="pane-branding"><i class="fa-solid fa-image"></i> Branding & Title</button>
+          <button type="button" class="admin-tab-btn" data-target="pane-contact"><i class="fa-solid fa-address-book"></i> Contact</button>
+          <button type="button" class="admin-tab-btn" data-target="pane-about"><i class="fa-solid fa-circle-info"></i> About Us</button>
+          <button type="button" class="admin-tab-btn" data-target="pane-academics"><i class="fa-solid fa-graduation-cap"></i> Academics</button>
+        </div>
+
+        <!-- 1. ANNOUNCEMENTS MANAGEMENT -->
+        <div class="admin-tab-pane active" id="pane-announcements">
+          <div class="admin-section">
+            <h3><i class="fa-solid fa-bullhorn"></i> Manage & Delete Announcements</h3>
+            <div class="form-group">
+              <label>Current Announcements (Click Delete to remove old ones):</label>
+            </div>
+            <div id="announcementListContainer" style="max-height: 250px; overflow-y: auto; margin-bottom: 20px;">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;">
+
+            <h4 style="margin-bottom: 12px; color: #0c4a6e;"><i class="fa-solid fa-plus"></i> Add New Announcement Poster</h4>
+            <form id="announcementForm">
+              <div class="form-group">
+                <label>Upload Announcement Poster Image:</label>
+                <input type="file" id="announcementFile" accept="image/*" required>
+                <div class="form-text-hint">Recommended size: Portrait or Square (e.g. 800x1000px).</div>
+                <img id="announcementPreview" class="img-preview" alt="Preview">
+              </div>
+              <div class="form-group">
+                <label>Announcement Title / Alt Text:</label>
+                <input type="text" id="announcementTitle" placeholder="e.g. Brigada Eskwela 2026" required>
+              </div>
+              <button type="submit" class="btn-admin">Publish Announcement</button>
+              <div class="success-msg" id="announcementSuccess">Announcement added successfully!</div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 2. GALLERY MANAGEMENT -->
+        <div class="admin-tab-pane" id="pane-gallery">
+          <div class="admin-section">
+            <h3><i class="fa-solid fa-images"></i> Manage & Delete Gallery Photos</h3>
+            <div class="form-group">
+              <label>Current Gallery Photos (Click Delete to remove old ones):</label>
+            </div>
+            <div id="galleryListContainer" style="max-height: 250px; overflow-y: auto; margin-bottom: 20px;">
+              <!-- Rendered dynamically -->
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;">
+
+            <h4 style="margin-bottom: 12px; color: #0c4a6e;"><i class="fa-solid fa-plus"></i> Add New Gallery Photo</h4>
+            <form id="galleryForm">
+              <div class="form-group">
+                <label>Upload Gallery Photo:</label>
+                <input type="file" id="galleryFile" accept="image/*" required>
+                <div class="form-text-hint">Recommended size: Landscape (e.g. 1200x800px).</div>
+                <img id="galleryPreview" class="img-preview" alt="Preview">
+              </div>
+              <div class="form-group">
+                <label>Photo Caption / Description:</label>
+                <input type="text" id="galleryCaption" placeholder="e.g. Science Fair Champion 2026" required>
+              </div>
+              <button type="submit" class="btn-admin">Add to Gallery</button>
+              <div class="success-msg" id="gallerySuccess">Gallery photo added successfully!</div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 3. TEACHER MANAGEMENT & SEARCH -->
+        <div class="admin-tab-pane" id="pane-teachers">
+          <div class="admin-section">
+            <h3><i class="fa-solid fa-chalkboard-user"></i> Manage & Search All Teachers</h3>
+
+            <div class="form-group">
+              <label><i class="fa-solid fa-search"></i> Search Any Teacher (Name, Role, or Department):</label>
+              <input type="text" id="teacherSearchInput" placeholder="Type teacher name or position...">
+            </div>
+
+            <div id="teacherListContainer" style="max-height: 300px; overflow-y: auto; margin-bottom: 20px; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; background: #fff;">
+              <!-- Rendered dynamically via JS -->
+            </div>
+
+            <hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;">
+
+            <h4 style="margin-bottom: 12px; color: #0c4a6e;"><i class="fa-solid fa-user-plus"></i> Add New / Update Teacher</h4>
+            <form id="teacherForm">
+              <input type="hidden" id="editingTeacherIndex" value="-1">
+              <div class="form-group">
+                <label>Teacher Full Name:</label>
+                <input type="text" id="teacherName" placeholder="e.g. DELA CRUZ, JUAN S." required>
+              </div>
+              <div class="form-group">
+                <label>Role / Position:</label>
+                <input type="text" id="teacherRole" placeholder="e.g. Teacher III" required>
+              </div>
+              <div class="form-group">
+                <label>Department:</label>
+                <select id="teacherDept">
+                  <option value="jhs">Junior High School (JHS)</option>
+                  <option value="shs">Senior High School (SHS)</option>
+                  <option value="admin">Administrative / School Head</option>
+                  <option value="officer">Administrative Officer / Staff</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Upload Teacher Photo:</label>
+                <input type="file" id="teacherFile" accept="image/*">
+                <div class="form-text-hint">Recommended size: Square or Portrait ID photo (e.g. 500x600px).</div>
+                <img id="teacherPreview" class="img-preview" alt="Preview">
+              </div>
+              <button type="submit" class="btn-admin" id="saveTeacherBtn">Save Teacher</button>
+              <button type="button" class="btn-admin btn-danger" id="cancelEditBtn" style="display: none; margin-left: 10px;">Cancel Edit</button>
+              <div class="success-msg" id="teacherSuccess">Teacher saved successfully!</div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 4. EDIT HOME WELCOME MESSAGE -->
+        <div class="admin-tab-pane" id="pane-home">
+          <div class="admin-section">
+            <h3><i class="fa-solid fa-house"></i> Edit Home Welcome Message</h3>
+            <form id="homeWelcomeForm">
+              <div class="form-group">
+                <label>Welcome Description Text:</label>
+                <textarea id="adminWelcomeText" required>Hello and Welcome! Welcome to our school website! Get to know our school, explore its activities, and check the latest announcements. Everything you need to know about our school is just one click away! Enjoy browsing!</textarea>
+              </div>
+              <div class="form-group">
+                <label>Welcome Text Font Size (in pixels, e.g. 12, 14, 15, 16, 18):</label>
+                <input type="number" id="adminWelcomeSize" value="15" min="10" max="36" step="1" required>
+              </div>
+              <button type="submit" class="btn-admin">Save Welcome Message</button>
+              <div class="success-msg" id="homeWelcomeSuccess">Welcome message updated successfully!</div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 5. EDIT SCHOOL HEADER / TITLE & BRANDING -->
+        <div class="admin-tab-pane" id="pane-branding">
+          <div class="admin-section">
+            <h3><i class="fa-solid fa-heading"></i> Edit School Name & Title</h3>
+            <form id="headerForm">
+              <div class="form-group">
+                <label>Title Line 1:</label>
+                <input type="text" id="adminTitle1" value="DOÑA BASILIA S. QUILON" required>
+              </div>
+              <div class="form-group">
+                <label>Title Line 2:</label>
+                <input type="text" id="adminTitle2" value="MEMORIAL HIGH SCHOOL" required>
+              </div>
+              <div class="form-group">
+                <label>School Title Font Size (in pixels, e.g. 20, 24, 28, 32):</label>
+                <input type="number" id="adminTitleSize" value="28" min="16" max="48" step="1" required>
+              </div>
+              <button type="submit" class="btn-admin">Save School Name</button>
+              <div class="success-msg" id="headerSuccess">School name updated successfully!</div>
+            </form>
+          </div>
+
+          <div class="admin-section">
+            <h3><i class="fa-solid fa-image"></i> Edit School Background Image & Logo</h3>
+            <form id="brandingForm">
+              <div class="form-group">
+                <label>Current Background Image:</label>
+                <div style="margin-bottom: 12px;">
+                  <img id="currentBgImg" src="school/school_gate_full.jpg" alt="Current Background" style="max-width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; display: block;">
+                </div>
+                <label>Upload New School Background (Gate/Campus Photo):</label>
+                <input type="file" id="bgFile" accept="image/*">
+                <div class="form-text-hint">Recommended size: Landscape (e.g. 1920x1080px).</div>
+                <img id="bgPreview" class="img-preview" alt="Background Preview">
+              </div>
+              <div class="form-group">
+                <label>Current School Logo:</label>
+                <div style="margin-bottom: 12px;">
+                  <img id="currentLogoImg" src="school/logo.png" alt="Current Logo" style="width: 100px; height: 100px; object-fit: contain; border-radius: 8px; border: 1px solid #cbd5e1; background: #f8fafc; padding: 6px; display: block;">
+                </div>
+                <label>Upload New School Logo:</label>
+                <input type="file" id="logoFile" accept="image/*">
+                <div class="form-text-hint">Recommended size: Square (e.g. 500x500px).</div>
+                <img id="logoPreview" class="img-preview" alt="Logo Preview">
+              </div>
+              <button type="submit" class="btn-admin">Save Branding (Background & Logo)</button>
+              <div class="success-msg" id="brandingSuccess">School branding updated successfully!</div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 6. EDIT CONTACT INFORMATION -->
+        <div class="admin-tab-pane" id="pane-contact">
+          <div class="admin-section">
+            <h3><i class="fa-solid fa-address-book"></i> Edit Contact Us Information</h3>
+            <form id="contactForm">
+              <div class="form-group">
+                <label>School Address:</label>
+                <input type="text" id="adminAddress" value="Bagong Sirang, Pili Camarines Sur" required>
+              </div>
+              <div class="form-group">
+                <label>School Email:</label>
+                <input type="email" id="adminEmail" value="309719@deped.gov.ph" required>
+              </div>
+              <div class="form-group">
+                <label>Facebook Page Name:</label>
+                <input type="text" id="adminFbName" value="Doña Basilia S. Quilon Memorial High School - 309719" required>
+              </div>
+              <div class="form-group">
+                <label>Facebook Page Link (URL):</label>
+                <input type="url" id="adminFbUrl" value="https://www.facebook.com/DBSQMHS309719" required>
+              </div>
+              <div class="form-group">
+                <label>Google Maps Location Link (URL):</label>
+                <input type="url" id="adminMapUrl" value="https://maps.google.com/?q=Do%C3%B1a+Basilia+S.+Quilon+Memorial+High+School+Pili+Camarines+Sur" required>
+                <div class="form-text-hint">Enter the Google Maps link where users can view the pin location.</div>
+              </div>
+              <div class="form-group">
+                <label>Contact Text Font Size (in pixels, e.g. 12, 14, 16, 18):</label>
+                <input type="number" id="adminContactSize" value="16" min="10" max="28" step="1" required>
+              </div>
+              <button type="submit" class="btn-admin">Save Contact Info</button>
+              <div class="success-msg" id="contactSuccess">Contact info updated successfully!</div>
+            </form>
+          </div>
+
+          <div class="admin-section" style="margin-top: 20px;">
+            <h3><i class="fa-solid fa-square-plus"></i> Add Custom Contact Information (Phone, Hotline, Registrar, etc.)</h3>
+
+            <div class="form-group">
+              <label>Current Custom Contact Items:</label>
+              <div id="contactListContainer" style="max-height: 250px; overflow-y: auto; margin-bottom: 20px; border: 1px solid #cbd5e1; padding: 10px; border-radius: 6px; background: #fff;">
+                <!-- Rendered dynamically -->
+              </div>
+            </div>
+
+            <form id="addContactItemForm">
+              <div class="form-group">
+                <label>Icon Type:</label>
+                <select id="newContactIcon">
+                  <option value="fa-solid fa-phone">Phone / Mobile</option>
+                  <option value="fa-solid fa-location-dot">Location / Address</option>
+                  <option value="fa-solid fa-envelope">Email</option>
+                  <option value="fa-brands fa-facebook-f">Facebook</option>
+                  <option value="fa-solid fa-globe">Website / Link</option>
+                  <option value="fa-solid fa-user-tie">Contact Person / Staff</option>
+                  <option value="fa-solid fa-clock">Office Hours</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Contact Label (e.g. Registrar Hotline, Mobile Number):</label>
+                <input type="text" id="newContactLabel" placeholder="e.g. Mobile Number:" required>
+              </div>
+              <div class="form-group">
+                <label>Contact Value / Text (e.g. 0912-345-6789):</label>
+                <input type="text" id="newContactValue" placeholder="e.g. 0912-345-6789" required>
+              </div>
+              <div class="form-group">
+                <label>Link URL (Optional, e.g. tel:09123456789 or https://...):</label>
+                <input type="text" id="newContactLink" placeholder="e.g. tel:09123456789">
+              </div>
+              <button type="submit" class="btn-admin">Add Contact Item</button>
+              <div class="success-msg" id="addContactSuccess">Contact item added successfully!</div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 7. EDIT ABOUT US & HISTORY -->
+        <div class="admin-tab-pane" id="pane-about">
+          <div class="admin-section">
+            <h3><i class="fa-solid fa-circle-info"></i> Edit About Us & School Profile</h3>
+            <form id="aboutForm">
+              <div class="form-group">
+                <label>School Profile Description:</label>
+                <textarea id="adminProfileText" required>Doña Basilia S. Quilon Memorial High School is a public secondary educational institution dedicated to providing quality education, promoting academic excellence, and developing students' knowledge, skills, and values through effective teaching and learning.</textarea>
+              </div>
+              <div class="form-group">
+                <label>Mission Text:</label>
+                <textarea id="adminMissionText" required>To protect and promote the right of every Filipino to quality, equitable, culture-based, and complete basic education...</textarea>
+              </div>
+              <div class="form-group">
+                <label>Vision Text:</label>
+                <textarea id="adminVisionText" required>We dream of Filipinos who passionately love their country and whose values and competencies enable them to realize their full potential...</textarea>
+              </div>
+              <div class="form-group">
+                <label>History & Background Text:</label>
+                <textarea id="adminHistoryText" style="min-height: 150px;" required>Doña Basilia S. Quilon Memorial High School (formerly Bagong Sirang High School) is an extension school of Curry High School...</textarea>
+              </div>
+              <div class="form-group">
+                <label>Core Values Items (Type each value on a new line):</label>
+                <textarea id="adminCoreValues" style="min-height: 80px;" required>Maka-Diyos
+Makatao
+Makakalikasan
+Makabansa</textarea>
+              </div>
+              <div class="form-group">
+                <label>About Us Text Font Size (in pixels, e.g. 12, 14, 16, 18):</label>
+                <input type="number" id="adminAboutSize" value="16" min="10" max="28" step="1" required>
+              </div>
+              <button type="submit" class="btn-admin">Save About & History</button>
+              <div class="success-msg" id="aboutSuccess">About & History updated successfully!</div>
+            </form>
+          </div>
+        </div>
+
+        <!-- 8. EDIT ACADEMICS OVERVIEW -->
+        <div class="admin-tab-pane" id="pane-academics">
+          <div class="admin-section">
+            <h3><i class="fa-solid fa-graduation-cap"></i> Edit Academics Content, Bullets & Photos</h3>
+            <form id="academicsForm">
+              <div class="form-group">
+                <label>Academics Intro Text:</label>
+                <textarea id="adminAcademicsIntro" required>Doña Basilia S. Quilon Memorial High School offers comprehensive Junior High School (Grades 7 to 10) and Senior High School (Grades 11 and 12) programs aligned with the K to 12 Basic Education Curriculum of the Department of Education.</textarea>
+              </div>
+
+              <hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;">
+
+              <div class="form-group">
+                <label>Junior High School Title:</label>
+                <input type="text" id="adminJhsTitle" value="Junior High School" required>
+              </div>
+              <div class="form-group">
+                <label>Junior High School Bullet Items (Type each grade/item on a new line):</label>
+                <textarea id="adminJhsBullets" style="min-height: 100px;" required>Grade 7 – First Year
+Grade 8 – Second Year
+Grade 9 – Third Year
+Grade 10 – Fourth Year</textarea>
+              </div>
+              <div class="form-group">
+                <label>Junior High School Description:</label>
+                <textarea id="adminJhsText" required>Builds students' basic knowledge, skills, and confidence.</textarea>
+              </div>
+              <div class="form-group">
+                <label>Current Junior High School Photo:</label>
+                <div style="margin-bottom: 12px;">
+                  <img id="currentJhsImg" src="school/academics_jhs_class_1.jpg" alt="Current JHS Photo" style="max-width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; display: block;">
+                </div>
+                <label>Upload New Junior High School Photo:</label>
+                <input type="file" id="jhsFile" accept="image/*">
+                <img id="jhsPreview" class="img-preview" alt="JHS Preview">
+              </div>
+
+              <hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;">
+
+              <div class="form-group">
+                <label>Senior High School Title:</label>
+                <input type="text" id="adminShsTitle" value="Senior High School" required>
+              </div>
+              <div class="form-group">
+                <label>Senior High School Bullet Items (Type each grade/item on a new line):</label>
+                <textarea id="adminShsBullets" style="min-height: 80px;" required>Grade 11 – First Year
+Grade 12 – Second Year</textarea>
+              </div>
+              <div class="form-group">
+                <label>Senior High School Description:</label>
+                <textarea id="adminShsText" required>Prepares students for college, employment, and future opportunities.</textarea>
+              </div>
+              <div class="form-group">
+                <label>Current Senior High School Photo:</label>
+                <div style="margin-bottom: 12px;">
+                  <img id="currentShsImg" src="school/academics_tvl_class_1.jpg" alt="Current SHS Photo" style="max-width: 100%; max-height: 180px; object-fit: cover; border-radius: 8px; border: 1px solid #cbd5e1; display: block;">
+                </div>
+                <label>Upload New Senior High School Photo:</label>
+                <input type="file" id="shsFile" accept="image/*">
+                <img id="shsPreview" class="img-preview" alt="SHS Preview">
+              </div>
+
+              <hr style="border: 0; border-top: 1px solid #cbd5e1; margin: 20px 0;">
+
+              <div class="form-group">
+                <label>Junior High School Curriculum Subjects (Type each subject on a new line):</label>
+                <textarea id="adminJhsCurr" style="min-height: 120px;" required>English
+Filipino
+Mathematics
+Science
+Araling Panlipunan
+Technology and Livelihood Education (TLE)
+Music, Arts, Physical Education, and Health (MAPEH)
+Values Education</textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Senior High School Curriculum Strands (Type each strand on a new line):</label>
+                <textarea id="adminShsCurr" style="min-height: 80px;" required>Tech Pro
+Academics</textarea>
+              </div>
+
+              <div class="form-group">
+                <label>Academics Text Font Size (in pixels, e.g. 12, 14, 16, 18):</label>
+                <input type="number" id="adminAcademicsSize" value="16" min="10" max="28" step="1" required>
+              </div>
+
+              <button type="submit" class="btn-admin">Save Academics Info, Bullets & Photos</button>
+              <div class="success-msg" id="academicsSuccess">Academics info updated successfully!</div>
+            </form>
+          </div>
+        </div>
+
+      </div>
+    </main>
+  </div>
+
+  <script>
+    // Initialize default announcements if localStorage is empty
+    if (!localStorage.getItem('customAnnouncements')) {
+      const defaultAnnouncements = [
+        { img: "school/announcement_aral_tutors.jpg?v=20261126_new4", title: "Now Accepting Applications - ARAL Program Tutors 2026-2027" },
+        { img: "school/announcement_journalism.jpg?v=20261126_new4", title: "Campus Journalism Blaze Liyab & ARAL Program Tutors" },
+        { img: "school/announcement_induction.jpg?v=20261126_new4", title: "SPTA / HRPT / Academic Organization Induction Ceremony 2026" },
+        { img: "school/announcement_convergence.jpg?v=20261126_new4", title: "Pili East District Learners' Convergence 2026" }
+      ];
+      localStorage.setItem('customAnnouncements', JSON.stringify(defaultAnnouncements));
+    }
+
+    // Initialize default gallery if empty
+    if (!localStorage.getItem('customGallery')) {
+      const defaultGallery = [
+        { img: "school/gallery_gate.jpg?v=20261201_v1", caption: "School Gate & Entrance" },
+        { img: "school/gallery_campus.jpg?v=20261201_v1", caption: "Campus Grounds" },
+        { img: "school/gallery_classroom.jpg?v=20261201_v1", caption: "Classroom Learning" }
+      ];
+      localStorage.setItem('customGallery', JSON.stringify(defaultGallery));
+    }
+
+    // Initialize correct default teachers if not present in localStorage
+    const defaultTeachers = [
+      { name: "LUZON, REYNAN F.", role: "Head Teacher III / School Head", dept: "admin", img: "school/faculty_reynan_luzon.jpg?v=20261201_v1" },
+      { name: "ALARCON, RYAN D.", role: "Teacher III", dept: "jhs", img: "school/faculty_ryan_alarcon.jpg?v=20261130_v2" },
+      { name: "ALBINO, EMIDA A.", role: "Teacher I", dept: "jhs", img: "school/faculty_emida_albino.jpg?v=20261130_v2" },
+      { name: "AZAÑES, CHANTAL C.", role: "Teacher VI", dept: "jhs", img: "school/faculty_chantal_azanes.jpg?v=20261130_v2" },
+      { name: "BABELONIA, RUFA MAE D.", role: "Teacher VI", dept: "jhs", img: "school/faculty_rufa_mae_babelonia.jpg?v=20261130_v2" },
+      { name: "BORJA, MARLON O.", role: "Teacher VI", dept: "jhs", img: "school/faculty_marlon_borja.jpg?v=20261130_v2" },
+      { name: "DASMARIÑAS, THEA T.", role: "Teacher III", dept: "jhs", img: "school/faculty_thea_dasmarinas.jpg?v=20261130_v2" },
+      { name: "DINEROS, MILLANDRES JR. P.", role: "Teacher I", dept: "jhs", img: "school/faculty_millandres_dineros.jpg?v=20261202_v2" },
+      { name: "ESPINA, SHARMIENE MAE P.", role: "Teacher VI", dept: "jhs", img: "school/faculty_sharmiene_mae_espina.jpg?v=20261130_v2" },
+      { name: "ESPIÑA, JESSA C.", role: "Teacher I", dept: "jhs", img: "school/faculty_jessa_espina.jpg?v=20261130_v2" },
+      { name: "HERRERO, HAZEL ANNE P.", role: "Teacher IV", dept: "jhs", img: "school/faculty_hazel_anne_herrero.jpg?v=20261130_v2" },
+      { name: "JIMENEZ, APRILLE ROSE I.", role: "Teacher IV", dept: "jhs", img: "school/faculty_aprille_rose_jimenez.jpg?v=20261130_v2" },
+      { name: "MARMOL, ELEANOR A.", role: "Teacher VI", dept: "jhs", img: "school/faculty_eleanor_marmol.jpg?v=20261130_v2" },
+      { name: "MOJADO, CINDY L.", role: "Teacher VI", dept: "jhs", img: "school/faculty_cindy_mojado.jpg?v=20261130_v2" },
+      { name: "MOJAR, EDITH ABEGAIL B.", role: "Teacher VI", dept: "jhs", img: "school/faculty_edith_abegail_mojar.jpg?v=20261130_v2" },
+      { name: "NACARIO, KAREN D.", role: "Teacher VI", dept: "jhs", img: "school/faculty_karen_nacario.jpg?v=20261130_v2" },
+      { name: "OLIVARES, JAN CARLO L.", role: "Teacher I", dept: "jhs", img: "school/faculty_jan_carlo_olivares.jpg?v=20261130_v2" },
+      { name: "SAN ANDRES, BEVERLY G.", role: "Teacher VI", dept: "jhs", img: "school/faculty_beverly_san_andres.jpg?v=20261130_v2" },
+      { name: "SOLOSA, JUNAVEL L.", role: "Teacher I", dept: "jhs", img: "school/faculty_junavel_solosa.jpg?v=20261130_v2" },
+      { name: "VELARDE, CYRELL R.", role: "Teacher VI", dept: "jhs", img: "school/faculty_cyrell_velarde.jpg?v=20261130_v2" },
+      { name: "VIÑAS, RAQUEL B.", role: "Teacher VI", dept: "jhs", img: "school/faculty_raquel_vinas.jpg?v=20261130_v2" },
+      { name: "CABALQUINTO, CLARISSA M.", role: "Teacher II", dept: "shs", img: "school/faculty_clarissa_cabalquinto.jpg?v=20261130_v2" },
+      { name: "CANCHELA, MARY JEAN A.", role: "Teacher I", dept: "shs", img: "school/faculty_mary_jean_canchela.jpg?v=20261201_v2" },
+      { name: "CARANDANG, RAPHA-EL B.", role: "Teacher II", dept: "shs", img: "school/faculty_rapha_el_carandang.jpg?v=20261130_v2" },
+      { name: "CONTANTE, RAZEL B.", role: "Teacher I", dept: "shs", img: "school/faculty_razel_contante.jpg?v=20261130_v2" },
+      { name: "DELA TORRE, JELYN B.", role: "Teacher V", dept: "shs", img: "school/faculty_jelyn_dela_torre.jpg?v=20261130_v2" },
+      { name: "ELQUIERO, MICKO A.", role: "Teacher I", dept: "shs", img: "school/faculty_micko_elquiero.jpg?v=20261130_v2" },
+      { name: "MARASIGAN, ELVIE JOY D.", role: "Teacher I", dept: "shs", img: "school/faculty_elvie_joy_marasigan.jpg?v=20261130_v2" },
+      { name: "MORADA, REYMAR R.", role: "Teacher I", dept: "shs", img: "school/faculty_reymar_morada.jpg?v=20261130_v2" },
+      { name: "RAMIREZ, NERISSA B.", role: "Teacher I", dept: "shs", img: "school/faculty_nerissa_ramirez.jpg?v=20261130_v2" },
+      { name: "RETRETA, JHONA B.", role: "Teacher II", dept: "shs", img: "school/faculty_jhona_retreta.jpg?v=20261201_v1" },
+      { name: "VILLANO, FURIMAE V.", role: "Teacher IV", dept: "shs", img: "school/faculty_furimae_villano.jpg?v=20261201_v2" },
+      { name: "HERNANDEZ, EMMANUEL V.", role: "Administrative Officer II", dept: "officer", img: "school/faculty_emmanuel_hernandez.jpg?v=20261201_v4" },
+      { name: "STA. CLARA, ANA FATIMA A.", role: "School Counselor Associate I", dept: "officer", img: "school/faculty_ana_fatima_sta_clara.jpg?v=20261201_v3" }
+    ];
+
+    if (!localStorage.getItem('customTeachers')) {
+      localStorage.setItem('customTeachers', JSON.stringify(defaultTeachers));
+    }
+
+    function isValidImg(url) {
+      if (!url || typeof url !== 'string') return false;
+      const t = url.trim();
+      return t.startsWith('school/') || t.startsWith('data:image/') || t.startsWith('http://') || t.startsWith('https://');
+    }
+
+    // Ensure default announcements and gallery exist in localStorage
+    let announcements = JSON.parse(localStorage.getItem('customAnnouncements') || '[]');
+    const hasInvalidAnnouncements = announcements.length === 0 || announcements.some(item => !item || !isValidImg(item.img));
+    if (hasInvalidAnnouncements) {
+      announcements = [
+        { img: "school/announcement_aral_tutors.jpg?v=20261126_new4", title: "Now Accepting Applications - ARAL Program Tutors 2026-2027" },
+        { img: "school/announcement_journalism.jpg?v=20261126_new4", title: "Campus Journalism Blaze Liyab & ARAL Program Tutors" },
+        { img: "school/announcement_induction.jpg?v=20261126_new4", title: "SPTA / HRPT / Academic Organization Induction Ceremony 2026" },
+        { img: "school/announcement_convergence.jpg?v=20261126_new4", title: "Pili East District Learners' Convergence 2026" }
+      ];
+      localStorage.setItem('customAnnouncements', JSON.stringify(announcements));
+    }
+
+    let gallery = JSON.parse(localStorage.getItem('customGallery') || '[]');
+    const hasOldGalleryItems = gallery.some(item =>
+      !item || !item.img ||
+      item.img.includes('school_gate') ||
+      item.img.includes('campus_grounds') ||
+      item.img.includes('classroom_learning') ||
+      (typeof item.caption === 'string' && (item.caption.includes('School Gate') || item.caption.includes('Campus Grounds') || item.caption.includes('Classroom Learning')))
+    );
+    const hasInvalidImages = gallery.length === 0 || hasOldGalleryItems || gallery.some(item => !item || !isValidImg(item.img));
+    if (hasInvalidImages) {
+      gallery = [
+        { img: "school/gallery_parade_excellence.jpg?v=20261126_gallery", caption: "A Celebration of Excellence - 207th Pili Town Fiesta Parade Competition" },
+        { img: "school/gallery_himdayog_champion.jpg?v=20261126_gallery", caption: "Champion - Himdayog 2026 Municipal Inter-High School Dancing Competition" },
+        { img: "school/gallery_sayaw_pagasa_champion.jpg?v=20261126_gallery", caption: "Champion - World AIDS Day 2026 Sayaw ng Pag-asa" },
+        { img: "school/gallery_leadership_capacity_building.jpg?v=20261203_gallery", caption: "DBSQMHS Student Leaders Empowered Through Pili East District Leadership and Capacity Building Activity" },
+        { img: "school/gallery_sports_festival_2026.jpg?v=20261203_gallery", caption: "Tierra and Vegel Crowned as DBSQMHS Mr. and Ms. Sports Festival 2026" },
+        { img: "school/gallery_buwan_ng_wika_2026.jpg?v=20261203_gallery", caption: "Buwan ng Wika 2026 - Matagumpay na Naidaos sa DBSQMHS" },
+        { img: "school/gallery_induction_2026.jpg?v=20261203_gallery", caption: "Prosperous and Successful DBSQMHS Conducted SPTA/HPTA/Academic Organization Induction 2026" }
+      ];
+      localStorage.setItem('customGallery', JSON.stringify(gallery));
+    }
+
+    // Render Lists in Admin
+    function renderAnnouncementList() {
+      const list = JSON.parse(localStorage.getItem('customAnnouncements') || '[]');
+      const container = document.getElementById('announcementListContainer');
+      container.innerHTML = '';
+      if (list.length === 0) {
+        container.innerHTML = '<p style="color: #64748b; text-align: center; padding: 10px;">No announcements available.</p>';
+        return;
+      }
+      list.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <div class="item-info-flex">
+            <img src="${item.img}" class="item-thumb" alt="${item.title}">
+            <div><strong>${item.title || 'Announcement ' + (index + 1)}</strong></div>
+          </div>
+          <button type="button" class="btn-admin btn-danger" style="padding: 5px 12px; font-size: 0.85rem;" onclick="deleteAnnouncement(${index})">Delete</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    window.deleteAnnouncement = function(index) {
+      if (confirm('Are you sure you want to delete this announcement?')) {
+        let list = JSON.parse(localStorage.getItem('customAnnouncements') || '[]');
+        list.splice(index, 1);
+        localStorage.setItem('customAnnouncements', JSON.stringify(list));
+        renderAnnouncementList();
+      }
+    };
+
+    function renderContactList() {
+      const list = JSON.parse(localStorage.getItem('customContactItems') || '[]');
+      const container = document.getElementById('contactListContainer');
+      if (!container) return;
+      container.innerHTML = '';
+      if (list.length === 0) {
+        container.innerHTML = '<p style="color: #64748b; text-align: center; padding: 10px;">No custom contact items added yet.</p>';
+        return;
+      }
+      list.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <div class="item-info-flex">
+            <i class="${item.icon}" style="font-size: 1.2rem; color: #0284c7; width: 30px; text-align: center;"></i>
+            <div>
+              <strong>${item.label}</strong> ${item.value}<br>
+              <small style="color: #64748b;">Link: ${item.link || 'None'}</small>
+            </div>
+          </div>
+          <button type="button" class="btn-admin btn-danger" style="padding: 5px 12px; font-size: 0.85rem;" onclick="deleteContactItem(${index})">Delete</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    window.deleteContactItem = function(index) {
+      if (confirm('Are you sure you want to delete this contact item?')) {
+        let list = JSON.parse(localStorage.getItem('customContactItems') || '[]');
+        list.splice(index, 1);
+        localStorage.setItem('customContactItems', JSON.stringify(list));
+        renderContactList();
+      }
+    };
+
+    function renderGalleryList() {
+      const list = JSON.parse(localStorage.getItem('customGallery') || '[]');
+      const container = document.getElementById('galleryListContainer');
+      container.innerHTML = '';
+      if (list.length === 0) {
+        container.innerHTML = '<p style="color: #64748b; text-align: center; padding: 10px;">No gallery photos available.</p>';
+        return;
+      }
+      list.forEach((item, index) => {
+        const row = document.createElement('div');
+        row.className = 'item-row';
+        row.innerHTML = `
+          <div class="item-info-flex">
+            <img src="${item.img}" class="item-thumb" alt="${item.caption}">
+            <div><strong>${item.caption || 'Photo ' + (index + 1)}</strong></div>
+          </div>
+          <button type="button" class="btn-admin btn-danger" style="padding: 5px 12px; font-size: 0.85rem;" onclick="deleteGallery(${index})">Delete</button>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    window.deleteGallery = function(index) {
+      if (confirm('Are you sure you want to delete this gallery photo?')) {
+        let list = JSON.parse(localStorage.getItem('customGallery') || '[]');
+        list.splice(index, 1);
+        localStorage.setItem('customGallery', JSON.stringify(list));
+        renderGalleryList();
+      }
+    };
+
+    function renderTeacherList(filter = '') {
+      const teachers = JSON.parse(localStorage.getItem('customTeachers') || '[]');
+      const container = document.getElementById('teacherListContainer');
+      container.innerHTML = '';
+
+      const filtered = teachers.filter(t =>
+        (t.name && t.name.toLowerCase().includes(filter.toLowerCase())) ||
+        (t.role && t.role.toLowerCase().includes(filter.toLowerCase())) ||
+        (t.dept && t.dept.toLowerCase().includes(filter.toLowerCase()))
+      );
+
+      // Sort by department order (admin -> jhs -> shs -> officer) then by name
+      const deptOrder = { 'admin': 1, 'jhs': 2, 'shs': 3, 'officer': 4 };
+      filtered.sort((a, b) => {
+        const orderA = deptOrder[a.dept] || 99;
+        const orderB = deptOrder[b.dept] || 99;
+        if (orderA !== orderB) return orderA - orderB;
+        return a.name.localeCompare(b.name);
+      });
+
+      if (filtered.length === 0) {
+        container.innerHTML = '<p style="color: #64748b; text-align: center; padding: 15px;">No teachers found matching your search.</p>';
+        return;
+      }
+
+      filtered.forEach((teacher) => {
+        const origIndex = teachers.findIndex(t => t.name === teacher.name && t.role === teacher.role && t.dept === teacher.dept);
+        const row = document.createElement('div');
+        row.className = 'teacher-item-row';
+        row.innerHTML = `
+          <div class="teacher-info-flex">
+            <img src="${teacher.img}" class="teacher-thumb" alt="${teacher.name}">
+            <div>
+              <strong>${teacher.name}</strong><br>
+              <small style="color: #64748b;">${teacher.role} (${teacher.dept.toUpperCase()})</small>
+            </div>
+          </div>
+          <div>
+            <button type="button" class="btn-admin" style="padding: 5px 10px; font-size: 0.85rem;" onclick="editTeacher(${origIndex})">Edit</button>
+            <button type="button" class="btn-admin btn-danger" style="padding: 5px 10px; font-size: 0.85rem;" onclick="deleteTeacher(${origIndex})">Delete</button>
+          </div>
+        `;
+        container.appendChild(row);
+      });
+    }
+
+    window.editTeacher = function(index) {
+      const teachers = JSON.parse(localStorage.getItem('customTeachers') || '[]');
+      const teacher = teachers[index];
+      if (!teacher) return;
+
+      document.getElementById('teacherName').value = teacher.name;
+      document.getElementById('teacherRole').value = teacher.role;
+      document.getElementById('teacherDept').value = teacher.dept;
+      document.getElementById('editingTeacherIndex').value = index;
+      teacherBase64 = teacher.img;
+
+      const preview = document.getElementById('teacherPreview');
+      preview.src = teacher.img;
+      preview.style.display = 'block';
+
+      document.getElementById('saveTeacherBtn').textContent = 'Update Teacher';
+      document.getElementById('cancelEditBtn').style.display = 'inline-block';
+
+      // Scroll smoothly to teacher form section
+      document.getElementById('teacherForm').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    };
+
+    window.deleteTeacher = function(index) {
+      if (confirm('Are you sure you want to delete this teacher?')) {
+        let teachers = JSON.parse(localStorage.getItem('customTeachers') || '[]');
+        teachers.splice(index, 1);
+        localStorage.setItem('customTeachers', JSON.stringify(teachers));
+        renderTeacherList(document.getElementById('teacherSearchInput').value);
+      }
+    };
+
+    document.getElementById('cancelEditBtn').addEventListener('click', () => {
+      document.getElementById('teacherForm').reset();
+      document.getElementById('editingTeacherIndex').value = '-1';
+      document.getElementById('teacherPreview').style.display = 'none';
+      document.getElementById('saveTeacherBtn').textContent = 'Save Teacher';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      teacherBase64 = '';
+    });
+
+    document.getElementById('teacherSearchInput').addEventListener('input', (e) => {
+      renderTeacherList(e.target.value);
+    });
+
+    renderAnnouncementList();
+    renderGalleryList();
+    renderTeacherList(''); // Ensure list renders on load!
+
+    // Pre-fill forms with current localStorage values if present
+    const savedHomeWelcome = localStorage.getItem('customHomeWelcome');
+    if (savedHomeWelcome) document.getElementById('adminWelcomeText').value = savedHomeWelcome;
+    const savedWelcomeSize = localStorage.getItem('customHomeWelcomeSize');
+    if (savedWelcomeSize) {
+      const num = parseInt(savedWelcomeSize, 10);
+      if (!isNaN(num)) document.getElementById('adminWelcomeSize').value = num;
+    }
+
+    const savedHeader = JSON.parse(localStorage.getItem('customHeader') || '{}');
+    if (savedHeader.title1) document.getElementById('adminTitle1').value = savedHeader.title1;
+    if (savedHeader.title2) document.getElementById('adminTitle2').value = savedHeader.title2;
+    if (savedHeader.titleSize) {
+      const num = parseInt(savedHeader.titleSize, 10);
+      if (!isNaN(num)) document.getElementById('adminTitleSize').value = num;
+    }
+
+    const savedContact = JSON.parse(localStorage.getItem('customContact') || '{}');
+    if (savedContact.address) document.getElementById('adminAddress').value = savedContact.address;
+    if (savedContact.email) document.getElementById('adminEmail').value = savedContact.email;
+    if (savedContact.fbName) document.getElementById('adminFbName').value = savedContact.fbName;
+    if (savedContact.fbUrl) document.getElementById('adminFbUrl').value = savedContact.fbUrl;
+    if (savedContact.mapUrl) document.getElementById('adminMapUrl').value = savedContact.mapUrl;
+    if (savedContact.contactSize) {
+      const num = parseInt(savedContact.contactSize, 10);
+      if (!isNaN(num)) document.getElementById('adminContactSize').value = num;
+    }
+
+    const savedAbout = JSON.parse(localStorage.getItem('customAbout') || '{}');
+    if (savedAbout.profile) document.getElementById('adminProfileText').value = savedAbout.profile;
+    if (savedAbout.mission) document.getElementById('adminMissionText').value = savedAbout.mission;
+    if (savedAbout.vision) document.getElementById('adminVisionText').value = savedAbout.vision;
+    if (savedAbout.history) document.getElementById('adminHistoryText').value = savedAbout.history;
+    if (savedAbout.coreValues) document.getElementById('adminCoreValues').value = savedAbout.coreValues;
+    if (savedAbout.aboutSize) {
+      const num = parseInt(savedAbout.aboutSize, 10);
+      if (!isNaN(num)) document.getElementById('adminAboutSize').value = num;
+    }
+
+    const savedAcademics = JSON.parse(localStorage.getItem('customAcademics') || '{}');
+    if (savedAcademics.intro) document.getElementById('adminAcademicsIntro').value = savedAcademics.intro;
+    if (savedAcademics.jhsTitle) document.getElementById('adminJhsTitle').value = savedAcademics.jhsTitle;
+    if (savedAcademics.jhsBulletsRaw) {
+      document.getElementById('adminJhsBullets').value = savedAcademics.jhsBulletsRaw;
+    } else if (savedAcademics.jhsBullets) {
+      let temp = savedAcademics.jhsBullets.replace(/<\/li>/g, '\n').replace(/<[^>]*>/g, '').trim();
+      document.getElementById('adminJhsBullets').value = temp;
+    }
+    if (savedAcademics.jhs) document.getElementById('adminJhsText').value = savedAcademics.jhs;
+    if (savedAcademics.shsTitle) document.getElementById('adminShsTitle').value = savedAcademics.shsTitle;
+    if (savedAcademics.shsBulletsRaw) {
+      document.getElementById('adminShsBullets').value = savedAcademics.shsBulletsRaw;
+    } else if (savedAcademics.shsBullets) {
+      let temp = savedAcademics.shsBullets.replace(/<\/li>/g, '\n').replace(/<[^>]*>/g, '').trim();
+      document.getElementById('adminShsBullets').value = temp;
+    }
+    if (savedAcademics.shs) document.getElementById('adminShsText').value = savedAcademics.shs;
+    if (savedAcademics.jhsCurr) document.getElementById('adminJhsCurr').value = savedAcademics.jhsCurr;
+    if (savedAcademics.shsCurr) document.getElementById('adminShsCurr').value = savedAcademics.shsCurr;
+    if (savedAcademics.academicsSize) {
+      const num = parseInt(savedAcademics.academicsSize, 10);
+      if (!isNaN(num)) document.getElementById('adminAcademicsSize').value = num;
+    }
+    if (savedAcademics.jhsImg) {
+      document.getElementById('currentJhsImg').src = savedAcademics.jhsImg;
+      const p = document.getElementById('jhsPreview');
+      p.src = savedAcademics.jhsImg;
+      p.style.display = 'block';
+    }
+    if (savedAcademics.shsImg) {
+      document.getElementById('currentShsImg').src = savedAcademics.shsImg;
+      const p = document.getElementById('shsPreview');
+      p.src = savedAcademics.shsImg;
+      p.style.display = 'block';
+    }
+
+    const savedBranding = JSON.parse(localStorage.getItem('customBranding') || '{}');
+    if (savedBranding.bg) {
+      document.getElementById('currentBgImg').src = savedBranding.bg;
+      const bgPreview = document.getElementById('bgPreview');
+      bgPreview.src = savedBranding.bg;
+      bgPreview.style.display = 'block';
+    }
+    if (savedBranding.logo) {
+      document.getElementById('currentLogoImg').src = savedBranding.logo;
+      const logoPreview = document.getElementById('logoPreview');
+      logoPreview.src = savedBranding.logo;
+      logoPreview.style.display = 'block';
+    }
+
+    // Save Handlers
+    document.getElementById('homeWelcomeForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const text = document.getElementById('adminWelcomeText').value;
+      const sizeVal = document.getElementById('adminWelcomeSize').value;
+      const size = sizeVal ? sizeVal + 'px' : '15px';
+      localStorage.setItem('customHomeWelcome', text);
+      localStorage.setItem('customHomeWelcomeSize', size);
+      document.getElementById('homeWelcomeSuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('homeWelcomeSuccess').style.display = 'none', 3000);
+    });
+
+    document.getElementById('headerForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sizeVal = document.getElementById('adminTitleSize').value;
+      const size = sizeVal ? sizeVal + 'px' : '28px';
+      const headerData = {
+        title1: document.getElementById('adminTitle1').value,
+        title2: document.getElementById('adminTitle2').value,
+        titleSize: size
+      };
+      localStorage.setItem('customHeader', JSON.stringify(headerData));
+      document.getElementById('headerSuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('headerSuccess').style.display = 'none', 3000);
+    });
+
+    document.getElementById('contactForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sizeVal = document.getElementById('adminContactSize').value;
+      const size = sizeVal ? sizeVal + 'px' : '16px';
+      const contactData = {
+        address: document.getElementById('adminAddress').value,
+        email: document.getElementById('adminEmail').value,
+        fbName: document.getElementById('adminFbName').value,
+        fbUrl: document.getElementById('adminFbUrl').value,
+        mapUrl: document.getElementById('adminMapUrl').value,
+        contactSize: size
+      };
+      localStorage.setItem('customContact', JSON.stringify(contactData));
+      document.getElementById('contactSuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('contactSuccess').style.display = 'none', 3000);
+    });
+
+    document.getElementById('aboutForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const sizeVal = document.getElementById('adminAboutSize').value;
+      const size = sizeVal ? sizeVal + 'px' : '16px';
+      const aboutData = {
+        profile: document.getElementById('adminProfileText').value,
+        mission: document.getElementById('adminMissionText').value,
+        vision: document.getElementById('adminVisionText').value,
+        history: document.getElementById('adminHistoryText').value,
+        coreValues: document.getElementById('adminCoreValues').value,
+        aboutSize: size
+      };
+      localStorage.setItem('customAbout', JSON.stringify(aboutData));
+      document.getElementById('aboutSuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('aboutSuccess').style.display = 'none', 3000);
+    });
+
+    let jhsBase64 = '';
+    let shsBase64 = '';
+
+    setupImageHandler('jhsFile', 'jhsPreview', (data) => { jhsBase64 = data; });
+    setupImageHandler('shsFile', 'shsPreview', (data) => { shsBase64 = data; });
+
+    document.getElementById('academicsForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const existingAcademics = JSON.parse(localStorage.getItem('customAcademics') || '{}');
+      const sizeVal = document.getElementById('adminAcademicsSize').value;
+      const size = sizeVal ? sizeVal + 'px' : '16px';
+      const academicsData = {
+        intro: document.getElementById('adminAcademicsIntro').value,
+        jhsTitle: document.getElementById('adminJhsTitle').value,
+        jhsBullets: document.getElementById('adminJhsBullets').value,
+        jhs: document.getElementById('adminJhsText').value,
+        shsTitle: document.getElementById('adminShsTitle').value,
+        shsBullets: document.getElementById('adminShsBullets').value,
+        shs: document.getElementById('adminShsText').value,
+        jhsCurr: document.getElementById('adminJhsCurr').value,
+        shsCurr: document.getElementById('adminShsCurr').value,
+        academicsSize: size,
+        jhsImg: jhsBase64 || existingAcademics.jhsImg || 'school/academics_jhs_class_1.jpg',
+        shsImg: shsBase64 || existingAcademics.shsImg || 'school/academics_tvl_class_1.jpg'
+      };
+      localStorage.setItem('customAcademics', JSON.stringify(academicsData));
+      if (academicsData.jhsImg) document.getElementById('currentJhsImg').src = academicsData.jhsImg;
+      if (academicsData.shsImg) document.getElementById('currentShsImg').src = academicsData.shsImg;
+      document.getElementById('academicsSuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('academicsSuccess').style.display = 'none', 3000);
+    });
+
+    function setupImageHandler(fileInputId, previewId, callback) {
+      const fileInput = document.getElementById(fileInputId);
+      const preview = document.getElementById(previewId);
+      fileInput.addEventListener('change', function(e) {
+        const file = e.target.files[0];
+        if (file) {
+          const reader = new FileReader();
+          reader.onload = function(evt) {
+            preview.src = evt.target.result;
+            preview.style.display = 'block';
+            callback(evt.target.result);
+          };
+          reader.readAsDataURL(file);
+        }
+      });
+    }
+
+    let announcementBase64 = '';
+    let galleryBase64 = '';
+    let teacherBase64 = '';
+    let bgBase64 = '';
+    let logoBase64 = '';
+
+    setupImageHandler('announcementFile', 'announcementPreview', (data) => { announcementBase64 = data; });
+    setupImageHandler('galleryFile', 'galleryPreview', (data) => { galleryBase64 = data; });
+    setupImageHandler('teacherFile', 'teacherPreview', (data) => { teacherBase64 = data; });
+    setupImageHandler('bgFile', 'bgPreview', (data) => { bgBase64 = data; });
+    setupImageHandler('logoFile', 'logoPreview', (data) => { logoBase64 = data; });
+
+    document.getElementById('brandingForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const existingBranding = JSON.parse(localStorage.getItem('customBranding') || '{}');
+      const brandingData = {
+        bg: bgBase64 || existingBranding.bg || 'school/school_gate_full.jpg',
+        logo: logoBase64 || existingBranding.logo || 'school/logo.png'
+      };
+      localStorage.setItem('customBranding', JSON.stringify(brandingData));
+      if (brandingData.bg) document.getElementById('currentBgImg').src = brandingData.bg;
+      if (brandingData.logo) document.getElementById('currentLogoImg').src = brandingData.logo;
+      document.getElementById('brandingSuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('brandingSuccess').style.display = 'none', 3000);
+    });
+
+    document.getElementById('announcementForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const title = document.getElementById('announcementTitle').value;
+      if (!announcementBase64) return alert('Please upload an image.');
+      const announcements = JSON.parse(localStorage.getItem('customAnnouncements') || '[]');
+      announcements.push({ img: announcementBase64, title });
+      localStorage.setItem('customAnnouncements', JSON.stringify(announcements));
+      document.getElementById('announcementSuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('announcementSuccess').style.display = 'none', 3000);
+      e.target.reset();
+      document.getElementById('announcementPreview').style.display = 'none';
+      announcementBase64 = '';
+      renderAnnouncementList();
+    });
+
+    document.getElementById('galleryForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const caption = document.getElementById('galleryCaption').value;
+      if (!galleryBase64) return alert('Please upload an image.');
+      const gallery = JSON.parse(localStorage.getItem('customGallery') || '[]');
+      gallery.push({ img: galleryBase64, caption });
+      localStorage.setItem('customGallery', JSON.stringify(gallery));
+      document.getElementById('gallerySuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('gallerySuccess').style.display = 'none', 3000);
+      e.target.reset();
+      document.getElementById('galleryPreview').style.display = 'none';
+      galleryBase64 = '';
+      renderGalleryList();
+    });
+
+    document.getElementById('teacherForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const name = document.getElementById('teacherName').value;
+      const role = document.getElementById('teacherRole').value;
+      const dept = document.getElementById('teacherDept').value;
+      const editingIndex = parseInt(document.getElementById('editingTeacherIndex').value, 10);
+
+      const teachers = JSON.parse(localStorage.getItem('customTeachers') || '[]');
+
+      if (editingIndex === -1 && !teacherBase64) {
+        return alert('Please upload an image for the new teacher.');
+      }
+
+      let imgToUse = teacherBase64;
+      if (editingIndex !== -1 && !teacherBase64) {
+        imgToUse = teachers[editingIndex].img;
+      }
+
+      if (editingIndex !== -1) {
+        teachers[editingIndex] = { name, role, dept, img: imgToUse };
+      } else {
+        teachers.push({ name, role, dept, img: imgToUse });
+      }
+
+      localStorage.setItem('customTeachers', JSON.stringify(teachers));
+      document.getElementById('teacherSuccess').style.display = 'block';
+      setTimeout(() => document.getElementById('teacherSuccess').style.display = 'none', 3000);
+
+      document.getElementById('teacherForm').reset();
+      document.getElementById('editingTeacherIndex').value = '-1';
+      document.getElementById('teacherPreview').style.display = 'none';
+      document.getElementById('saveTeacherBtn').textContent = 'Save Teacher';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+      teacherBase64 = '';
+      renderTeacherList(document.getElementById('teacherSearchInput').value);
+    });
+
+    document.getElementById('addContactItemForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const icon = document.getElementById('newContactIcon').value;
+      const label = document.getElementById('newContactLabel').value.trim();
+      const value = document.getElementById('newContactValue').value.trim();
+      const link = document.getElementById('newContactLink').value.trim();
+
+      let list = JSON.parse(localStorage.getItem('customContactItems') || '[]');
+      list.push({ icon, label, value, link });
+      localStorage.setItem('customContactItems', JSON.stringify(list));
+
+      document.getElementById('addContactItemForm').reset();
+      renderContactList();
+      const succ = document.getElementById('addContactSuccess');
+      succ.style.display = 'block';
+      setTimeout(() => succ.style.display = 'none', 3000);
+    });
+
+    renderContactList();
+
+    // Tab Navigation Logic
+    const tabBtns = document.querySelectorAll('.admin-tab-btn');
+    const tabPanes = document.querySelectorAll('.admin-tab-pane');
+    tabBtns.forEach(btn => {
+      btn.addEventListener('click', () => {
+        tabBtns.forEach(b => b.classList.remove('active'));
+        tabPanes.forEach(p => p.classList.remove('active'));
+        btn.classList.add('active');
+        const target = document.getElementById(btn.getAttribute('data-target'));
+        if (target) {
+          target.classList.add('active');
+          window.scrollTo({ top: 0, behavior: 'smooth' });
+        }
+      });
+    });
+  </script>
+</body>
+</html>
