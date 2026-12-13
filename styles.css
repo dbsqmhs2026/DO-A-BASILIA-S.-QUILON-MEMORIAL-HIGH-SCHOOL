@@ -1239,7 +1239,7 @@ html, body {
   display: grid;
   grid-template-columns: 1fr 1fr;
   gap: 16px;
-  align-items: center;
+  align-items: start;
 }
 
 .contact-info-col {
