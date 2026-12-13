@@ -1178,13 +1178,13 @@ html, body {
    Function: Compact na 2-column card (max-width: 900px). */
 .contact-container-card {
   position: absolute;
-  top: 185px;
+  top: 170px;
   left: 0;
   right: 0;
   margin: 0 auto;          /* Centered horizontally */
   width: 92%;
   max-width: 900px;
-  bottom: 25px;
+  bottom: 20px;
   background: rgba(255, 255, 255, 0.78);
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
@@ -1198,7 +1198,7 @@ html, body {
 
 /* CONTACT SCROLL BODY */
 .contact-scroll-body {
-  padding: 18px 22px;
+  padding: 12px 18px;
   overflow-y: auto;
   height: 100%;
 }
@@ -1225,12 +1225,12 @@ html, body {
    Font: Poppins ExtraBold, sky blue, uppercase */
 .contact-section-heading {
   font-family: 'Poppins', sans-serif;
-  font-size: 1.15rem;
+  font-size: 1.05rem;
   font-weight: 800;
   color: #0284c7;
   letter-spacing: 0.8px;
   text-transform: uppercase;
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   text-align: center;
 }
 
@@ -1238,7 +1238,7 @@ html, body {
 .contact-layout-grid {
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 18px;
+  gap: 16px;
   align-items: center;
 }
 
@@ -1250,7 +1250,7 @@ html, body {
 .contact-cards-stack {
   display: flex;
   flex-direction: column;
-  gap: 12px;
+  gap: 8px;
 }
 
 .contact-map-col {
@@ -1292,7 +1292,7 @@ html, body {
   background: #ffffff;
   border: 1.2px solid #0284c7;
   border-radius: 8px;
-  padding: 5px 12px;
+  padding: 4px 10px;
   box-shadow: 0 2px 6px rgba(0, 0, 0, 0.05);
   transition: transform 0.2s ease, box-shadow 0.2s ease;
 }
@@ -1308,15 +1308,15 @@ html, body {
    Function: Bilog na icon container (📍 ✉️).
    Light blue background sa default, dark blue sa Facebook. */
 .c-card-icon {
-  width: 32px;
-  height: 32px;
+  width: 30px;
+  height: 30px;
   border-radius: 50%;
   background: #e0f2fe;
   color: #0284c7;
   display: flex;
   align-items: center;
   justify-content: center;
-  font-size: 0.9rem;
+  font-size: 0.85rem;
   flex-shrink: 0;
 }
 
